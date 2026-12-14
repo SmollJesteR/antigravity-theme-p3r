@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Persona 3 Reload Frosted Glass Chat Wallpaper and Color Palette Preview">
+  <defs>
+    <linearGradient id="skyWall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C84E4"/>
+      <stop offset="48%" stop-color="#0030B4"/>
+      <stop offset="100%" stop-color="#000836"/>
+    </linearGradient>
+    <linearGradient id="seaWall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#18FCF0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#000836" stop-opacity="0.90"/>
+    </linearGradient>
+    <linearGradient id="scrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000628" stop-opacity="0.68"/>
+      <stop offset="40%" stop-color="#000C44" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000836" stop-opacity="0.40"/>
+    </linearGradient>
+    <clipPath id="appClip">
+      <rect x="24" y="20" width="1152" height="500" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="620" rx="16" fill="#03081C"/>
+
+  <!-- Antigravity Frosted Glass Window Mockup -->
+  <g clip-path="url(#appClip)">
+    <!-- Stylized Original Wallpaper Backdrop (Skyline + Ocean Horizon) -->
+    <rect x="24" y="20" width="1152" height="500" fill="url(#skyWall)"/>
+    <!-- Stylized Clouds -->
+    <path d="M 380,140 Q 430,90 500,115 Q 560,72 640,118 Q 710,95 760,148 L 360,148 Z" fill="#FCFCFC" opacity="0.22"/>
+    <path d="M 820,165 Q 875,120 945,142 Q 1015,108 1090,152 L 1176,152 L 1176,185 L 800,185 Z" fill="#FCFCFC" opacity="0.18"/>
+    <!-- Distant City Skyline -->
+    <path d="M 300,290 L 300,235 L 330,235 L 330,210 L 365,210 L 365,250 L 395,250 L 395,195 L 430,195 L 430,245 L 470,245 L 470,218 L 510,218 L 510,260 L 555,260 L 555,228 L 585,228 L 585,290 Z" fill="#001259" opacity="0.65"/>
+    <path d="M 850,290 L 850,240 L 885,240 L 885,205 L 925,205 L 925,248 L 965,248 L 965,222 L 1010,222 L 1010,255 L 1060,255 L 1060,232 L 1110,232 L 1110,290 Z" fill="#001259" opacity="0.60"/>
+    <!-- Ocean Surface + Caustic Reflection -->
+    <rect x="24" y="290" width="1152" height="230" fill="url(#seaWall)"/>
+    <line x1="24" y1="290" x2="1176" y2="290" stroke="#18FCF0" stroke-width="1.5" opacity="0.65"/>
+    <!-- Stylized Train Window Frame Arches (Abstract Vector Homage) -->
+    <rect x="330" y="70" width="380" height="240" rx="18" fill="none" stroke="#000836" stroke-width="10" stroke-opacity="0.38"/>
+    <rect x="740" y="70" width="380" height="240" rx="18" fill="none" stroke="#000836" stroke-width="10" stroke-opacity="0.38"/>
+    <!-- Adaptive Readability Scrim -->
+    <rect x="24" y="20" width="1152" height="500" fill="url(#scrim)"/>
+
+    <!-- Top Titlebar -->
+    <rect x="24" y="20" width="1152" height="34" fill="#001052" fill-opacity="0.82"/>
+    <line x1="24" y1="54" x2="1176" y2="54" stroke="#18FCF0" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="44" y="42" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#FCFCFC">Antigravity   Workspace   View   Window</text>
+    <text x="650" y="42" text-anchor="middle" font-family="monospace" font-size="11" fill="#B5E8FF">glucosense  /  Persona 3 Reload Theme</text>
+
+    <!-- Left Frosted Sidebar -->
+    <rect x="24" y="54" width="236" height="466" fill="#000C3E" fill-opacity="0.72"/>
+    <line x1="260" y1="54" x2="260" y2="520" stroke="#18FCF0" stroke-opacity="0.28" stroke-width="1.5"/>
+
+    <g transform="translate(40,74)">
+      <text x="0" y="14" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#FCFCFC">+  New Conversation</text>
+      <text x="0" y="44" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#B5E8FF">◷  Automations</text>
+      <text x="0" y="72" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#B5E8FF">❖  Plugins</text>
+      <line x1="0" y1="92" x2="204" y2="92" stroke="#18FCF0" stroke-opacity="0.2" stroke-width="1"/>
+      <text x="0" y="114" font-family="monospace" font-size="11" font-weight="700" fill="#6AAAE0">ACTIVE SESSIONS</text>
+
+      <!-- Active Sidebar Row -->
+      <rect x="-8" y="128" width="220" height="34" fill="#0048D9" fill-opacity="0.65"/>
+      <rect x="-8" y="128" width="4" height="34" fill="#18FCF0"/>
+      <text x="4" y="149" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#FCFCFC">Persona 3 Reload Theme</text>
+
+      <text x="4" y="186" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#B5E8FF">Dark Hour Splash Sync</text>
+      <text x="4" y="214" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#9BC2EB">Shell Canvas Transparency</text>
+
+      <text x="0" y="422" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#B5E8FF">⚙  Settings</text>
+    </g>
+
+    <!-- 4-Corner S.E.E.S. Tactical HUD Inside Main Chat Pane -->
+    <g transform="translate(274,66)" opacity="0.62">
+      <polygon points="0,0 16,0 0,16" fill="#18FCF0"/>
+      <polyline points="0,28 0,0 140,0" fill="none" stroke="#18FCF0" stroke-width="1.5"/>
+      <text x="16" y="14" font-family="monospace" font-size="9.5" font-weight="800" fill="#FCFCFC">◤ DARK HOUR // 24:00</text>
+    </g>
+    <g transform="translate(1022,482)" opacity="0.68">
+      <polyline points="0,24 140,24 140,0" fill="none" stroke="#18FCF0" stroke-width="1.5"/>
+      <polygon points="140,24 124,24 140,8" fill="#18FCF0"/>
+      <text x="8" y="17" font-family="monospace" font-size="9.5" font-weight="800" fill="#FCFCFC">◢ MEMENTO MORI</text>
+    </g>
+
+    <!-- User Prompt Bubble (Right) -->
+    <g transform="translate(650,94)">
+      <rect x="0" y="0" width="460" height="44" fill="#001875" fill-opacity="0.72" stroke="#18FCF0" stroke-width="1.5"/>
+      <rect x="0" y="0" width="5" height="44" fill="#18FCF0"/>
+      <text x="18" y="27" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#FCFCFC">Apply Persona 3 Reload chat wallpaper &amp; frosted glass UI</text>
+    </g>
+
+    <!-- Assistant Response Card + Code Block over Transparent Chat Backdrop -->
+    <g transform="translate(330,158)">
+      <!-- Action Header Bar -->
+      <rect x="0" y="0" width="780" height="30" fill="#0030B4" fill-opacity="0.78" stroke="#18FCF0" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="14" y="20" font-family="monospace" font-size="12" font-weight="700" fill="#18FCF0">◆ S.E.E.S. TERMINAL  //  --shell-canvas: transparent</text>
+
+      <!-- Transparent chat prose directly over wallpaper -->
+      <text x="4" y="56" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FCFCFC">Live &amp; still wallpapers shine cleanly behind every chat view with adaptive glass contrast:</text>
+
+      <!-- Frosted Code Block -->
+      <rect x="0" y="74" width="780" height="122" fill="#000A30" fill-opacity="0.80" stroke="#18FCF0" stroke-opacity="0.35" stroke-width="1.2"/>
+      <rect x="0" y="74" width="4" height="122" fill="#18FCF0"/>
+      <text x="18" y="100" font-family="monospace" font-size="12.5" fill="#18FCF0">:root {</text>
+      <text x="34" y="122" font-family="monospace" font-size="12.5" fill="#FCFCFC">--shell-canvas: transparent !important;</text>
+      <text x="34" y="144" font-family="monospace" font-size="12.5" fill="#FFE600">--p3r-splash-ms: 7000;  /* Synced w/ Color Your Night */</text>
+      <text x="34" y="166" font-family="monospace" font-size="12.5" fill="#B5E8FF">--doodle-cyan: #18FCF0;</text>
+      <text x="18" y="186" font-family="monospace" font-size="12.5" fill="#18FCF0">}</text>
+    </g>
+
+    <!-- Bottom Frosted Composer Box -->
+    <g transform="translate(330,420)">
+      <rect x="0" y="0" width="780" height="72" fill="#00104A" fill-opacity="0.82" stroke="#18FCF0" stroke-opacity="0.65" stroke-width="1.8"/>
+      <rect x="0" y="0" width="5" height="72" fill="#18FCF0"/>
+      <text x="20" y="28" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#B5E8FF">Ask anything, @ to mention, / for actions</text>
+      <text x="20" y="54" font-family="monospace" font-size="11.5" fill="#18FCF0">+  Persona 3 Reload  •  Frosted Glass Active</text>
+      <rect x="728" y="34" width="32" height="26" fill="#0048D9" stroke="#18FCF0" stroke-width="1"/>
+      <text x="744" y="51" text-anchor="middle" font-family="monospace" font-size="13" font-weight="900" fill="#FCFCFC">➔</text>
+    </g>
+  </g>
+
+  <rect x="24" y="20" width="1152" height="500" rx="12" fill="none" stroke="#18FCF0" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Color Palette Swatch Strip -->
+  <g transform="translate(24,536)">
+    <rect x="0" y="0" width="1152" height="66" rx="10" fill="#071236" stroke="#0C6CCC" stroke-opacity="0.5" stroke-width="1"/>
+
+    <g transform="translate(18,13)">
+      <rect width="34" height="40" rx="5" fill="#000836" stroke="#18FCF0" stroke-width="1"/>
+      <text x="44" y="16" font-family="monospace" font-size="11.5" font-weight="700" fill="#FCFCFC">#000836</text>
+      <text x="44" y="33" font-family="'Segoe UI', sans-serif" font-size="11" fill="#9BC2EB">Abyssal Navy</text>
+    </g>
+
+    <g transform="translate(208,13)">
+      <rect width="34" height="40" rx="5" fill="#0030B4" stroke="#FCFCFC" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="44" y="16" font-family="monospace" font-size="11.5" font-weight="700" fill="#FCFCFC">#0030B4</text>
+      <text x="44" y="33" font-family="'Segoe UI', sans-serif" font-size="11" fill="#9BC2EB">Oceanic Royal</text>
+    </g>
+
+    <g transform="translate(402,13)">
+      <rect width="34" height="40" rx="5" fill="#0C6CCC" stroke="#FCFCFC" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="44" y="16" font-family="monospace" font-size="11.5" font-weight="700" fill="#FCFCFC">#0C6CCC</text>
+      <text x="44" y="33" font-family="'Segoe UI', sans-serif" font-size="11" fill="#9BC2EB">Azure Wave</text>
+    </g>
+
+    <g transform="translate(590,13)">
+      <rect width="34" height="40" rx="5" fill="#18FCF0"/>
+      <text x="44" y="16" font-family="monospace" font-size="11.5" font-weight="700" fill="#18FCF0">#18FCF0</text>
+      <text x="44" y="33" font-family="'Segoe UI', sans-serif" font-size="11" fill="#9BC2EB">Caustic Cyan</text>
+    </g>
+
+    <g transform="translate(778,13)">
+      <rect width="34" height="40" rx="5" fill="#FCFCFC"/>
+      <text x="44" y="16" font-family="monospace" font-size="11.5" font-weight="700" fill="#FCFCFC">#FCFCFC</text>
+      <text x="44" y="33" font-family="'Segoe UI', sans-serif" font-size="11" fill="#9BC2EB">Foam White</text>
+    </g>
+
+    <g transform="translate(966,13)">
+      <rect width="34" height="40" rx="5" fill="#FFE600"/>
+      <text x="44" y="16" font-family="monospace" font-size="11.5" font-weight="700" fill="#FFE600">#FFE600</text>
+      <text x="44" y="33" font-family="'Segoe UI', sans-serif" font-size="11" fill="#9BC2EB">Dark Hour Gold</text>
+    </g>
+  </g>
+</svg>
