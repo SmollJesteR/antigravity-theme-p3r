@@ -70,26 +70,29 @@
 
     <!-- Subtitle Box -->
     <g transform="translate(62,174)">
-      <polygon points="0,0 594,0 578,38 -16,38" fill="#070B1E" fill-opacity="0.92" stroke="#FFE600" stroke-width="1.6"/>
-      <text x="16" y="25" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="3.5" fill="#FFE600">ANTIGRAVITY LINUX  //  P3R • P4G • P5R • P5X</text>
+      <polygon points="0,0 606,0 590,38 -16,38" fill="#070B1E" fill-opacity="0.92" stroke="#FFE600" stroke-width="1.6"/>
+      <text x="14" y="25" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="2.8" fill="#FFE600">WINDOWS &amp; LINUX  //  P3R • FeMC • P4G • P5R • P5X</text>
     </g>
 
     <!-- Copy -->
-    <text x="60" y="252" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="600" fill="#DCE8FF">Four handcrafted Persona universes • Synced video &amp; BGM intros • Frosted glass chat</text>
+    <text x="60" y="252" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600" fill="#DCE8FF">Five Persona universes • One-click Alt+T Switcher • Synced video &amp; BGM intros</text>
 
-    <!-- 4 Game Badges -->
+    <!-- 5 Game Badges -->
     <g transform="translate(60,282)">
-      <polygon points="0,0 112,0 104,30 -8,30" fill="#0030B4" stroke="#18FCF0" stroke-width="1.4"/>
-      <text x="52" y="19" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#18FCF0">P3 RELOAD</text>
+      <polygon points="0,0 102,0 95,30 -7,30" fill="#0030B4" stroke="#18FCF0" stroke-width="1.4"/>
+      <text x="48" y="19" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#18FCF0">P3 RELOAD</text>
 
-      <polygon points="124,0 242,0 234,30 116,30" fill="#222014" stroke="#FFE600" stroke-width="1.4"/>
-      <text x="179" y="19" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#FFE600">P4 GOLDEN</text>
+      <polygon points="112,0 208,0 201,30 105,30" fill="#B5125A" stroke="#FFFFFF" stroke-width="1.4"/>
+      <text x="157" y="19" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">P3R FeMC</text>
 
-      <polygon points="254,0 364,0 356,30 246,30" fill="#A0031E" stroke="#F5C400" stroke-width="1.4"/>
-      <text x="305" y="19" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#FFFFFF">P5 ROYAL</text>
+      <polygon points="218,0 324,0 317,30 211,30" fill="#222014" stroke="#FFE600" stroke-width="1.4"/>
+      <text x="268" y="19" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#FFE600">P4 GOLDEN</text>
 
-      <polygon points="376,0 500,0 492,30 368,30" fill="#0C0C10" stroke="#E6001F" stroke-width="1.5"/>
-      <text x="434" y="19" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#FFD026">P5 PHANTOM X</text>
+      <polygon points="334,0 434,0 427,30 327,30" fill="#A0031E" stroke="#F5C400" stroke-width="1.4"/>
+      <text x="381" y="19" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">P5 ROYAL</text>
+
+      <polygon points="444,0 562,0 555,30 437,30" fill="#0C0C10" stroke="#E6001F" stroke-width="1.5"/>
+      <text x="500" y="19" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#FFD026">P5 PHANTOM X</text>
     </g>
 
     <!-- Multi-Color Animated Scan Beam Bottom -->

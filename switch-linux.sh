@@ -25,27 +25,29 @@ if [[ -z "$THEME" ]]; then
   echo -e "${WHITE}              Antigravity 2.x Theme Switcher (Linux)${NC}"
   echo -e "${CYAN}  ===================================================================${NC}"
   echo -e "   ${CYAN}[1] p3r      - Persona 3 Reload (Dark Hour Navy / Electric Cyan)${NC}"
-  echo -e "   ${YELLOW}[2] p4g      - Persona 4 Golden (Midnight Channel / Broadcast Gold)${NC}"
-  echo -e "   ${RED}[3] p5r      - Persona 5 Royal (Punk Zine Crimson / Royal Gold)${NC}"
-  echo -e "   ${MAGENTA}[4] p5x      - Persona 5: The Phantom X (Scarlet / Velvet Cyan)${NC}"
-  echo -e "   ${RED}[5] phantom  - Phantom Gravity (P5 Pixel Pop-Art)${NC}"
-  echo -e "   ${GREEN}[6] matcha   - Japanese Matcha Diary${NC}"
-  echo -e "   ${MAGENTA}[7] doodle   - Comic Manga Line Art${NC}"
-  echo -e "   ${YELLOW}[8] pixel    - 8-Bit Retro Pixel${NC}"
-  echo -e "   ${CYAN}[9] glass    - Liquid Glass [Demo]${NC}"
+  echo -e "   ${MAGENTA}[2] femc     - Persona 3 Reload FeMC (Kotone Shiomi / Sakura Pink)${NC}"
+  echo -e "   ${YELLOW}[3] p4g      - Persona 4 Golden (Midnight Channel / Broadcast Gold)${NC}"
+  echo -e "   ${RED}[4] p5r      - Persona 5 Royal (Punk Zine Crimson / Royal Gold)${NC}"
+  echo -e "   ${MAGENTA}[5] p5x      - Persona 5: The Phantom X (Scarlet / Velvet Cyan)${NC}"
+  echo -e "   ${RED}[6] phantom  - Phantom Gravity (P5 Pixel Pop-Art)${NC}"
+  echo -e "   ${GREEN}[7] matcha   - Japanese Matcha Diary${NC}"
+  echo -e "   ${MAGENTA}[8] doodle   - Comic Manga Line Art${NC}"
+  echo -e "   ${YELLOW}[9] pixel    - 8-Bit Retro Pixel${NC}"
+  echo -e "   ${CYAN}[10] glass   - Liquid Glass [Demo]${NC}"
   echo -e "${CYAN}  ===================================================================${NC}"
-  read -r -p " Choose [1-9 or name] (default 1): " choice
+  read -r -p " Choose [1-10 or name] (default 1): " choice
   choice="${choice:-1}"
   case "$choice" in
     1) THEME="p3r" ;;
-    2) THEME="p4g" ;;
-    3) THEME="p5r" ;;
-    4) THEME="p5x" ;;
-    5) THEME="phantom" ;;
-    6) THEME="matcha" ;;
-    7) THEME="doodle" ;;
-    8) THEME="pixel" ;;
-    9) THEME="glass" ;;
+    2) THEME="femc" ;;
+    3) THEME="p4g" ;;
+    4) THEME="p5r" ;;
+    5) THEME="p5x" ;;
+    6) THEME="phantom" ;;
+    7) THEME="matcha" ;;
+    8) THEME="doodle" ;;
+    9) THEME="pixel" ;;
+    10) THEME="glass" ;;
     *) THEME="$choice" ;;
   esac
 fi
@@ -55,6 +57,7 @@ THEME_KEY="${THEME_KEY%-theme}"
 
 case "$THEME_KEY" in
   p3r|persona3|reload|sees) THEME_NAME="p3r-theme"; THEME_TITLE="PERSONA 3 RELOAD (S.E.E.S. / Dark Hour)" ;;
+  femc|p3rfemc|p3r-femc|kotone|p3p) THEME_NAME="femc-theme"; THEME_TITLE="PERSONA 3 RELOAD FeMC (Kotone Shiomi)" ;;
   p4g|persona4|golden|inaba) THEME_NAME="p4g-theme"; THEME_TITLE="PERSONA 4 GOLDEN (Midnight Channel / Inaba)" ;;
   p5r|persona5|royal) THEME_NAME="p5r-theme"; THEME_TITLE="PERSONA 5 ROYAL (Phantom Thieves / Royal)" ;;
   p5x|phantomx|wonder) THEME_NAME="p5x-theme"; THEME_TITLE="PERSONA 5: THE PHANTOM X (Desire / Metro)" ;;
@@ -64,7 +67,7 @@ case "$THEME_KEY" in
   pixel) THEME_NAME="pixel-theme"; THEME_TITLE="PIXEL GRAVITY" ;;
   glass) THEME_NAME="glass-theme"; THEME_TITLE="LIQUID GRAVITY" ;;
   *)
-    echo -e "${RED}[theme] Unknown theme: '$THEME'. Valid: p3r, p4g, p5r, p5x, phantom, matcha, doodle, pixel, glass${NC}" >&2
+    echo -e "${RED}[theme] Unknown theme: '$THEME'. Valid: p3r, femc, p4g, p5r, p5x, phantom, matcha, doodle, pixel, glass${NC}" >&2
     exit 1
     ;;
 esac

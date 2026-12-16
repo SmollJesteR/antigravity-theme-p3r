@@ -1,11 +1,12 @@
 <p align="center">
-  <img src="assets/velvet-hero-banner.svg" alt="Antigravity Persona Suite — P3R, P4G, P5R & P5X" width="100%" />
+  <img src="assets/velvet-hero-banner.svg" alt="Antigravity Persona Suite — Windows & Linux (P3R, FeMC, P4G, P5R & P5X)" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PLATFORM-LINUX-070912?style=for-the-badge&logo=linux&logoColor=18FCF0&labelColor=0D1224" alt="Linux" />
-  <img src="https://img.shields.io/badge/ANTIGRAVITY-2.x%20%2F%2044.9.1%2B-0030B4?style=for-the-badge&labelColor=070912" alt="Antigravity 44.9.1+" />
+  <img src="https://img.shields.io/badge/WINDOWS-10%20%2F%2011-0078D4?style=for-the-badge&logo=windows&logoColor=FFFFFF&labelColor=070912" alt="Windows 10/11" />
+  <img src="https://img.shields.io/badge/LINUX-SUPPORTED-070912?style=for-the-badge&logo=linux&logoColor=18FCF0&labelColor=0D1224" alt="Linux" />
   <img src="https://img.shields.io/badge/P3R-DARK%20HOUR-18FCF0?style=for-the-badge&labelColor=000836" alt="Persona 3 Reload" />
+  <img src="https://img.shields.io/badge/P3R%20FeMC-WAY%20OF%20LIFE-FF6BA8?style=for-the-badge&labelColor=2D071B" alt="Persona 3 Reload FeMC" />
   <img src="https://img.shields.io/badge/P4G-MIDNIGHT%20TV-FFE600?style=for-the-badge&labelColor=16151F" alt="Persona 4 Golden" />
   <img src="https://img.shields.io/badge/P5R-SHOWTIME-D90429?style=for-the-badge&labelColor=0A0A0D" alt="Persona 5 Royal" />
   <img src="https://img.shields.io/badge/P5X-VELVET%20SUBWAY-E6001F?style=for-the-badge&labelColor=0C0C10" alt="Persona 5: The Phantom X" />
@@ -13,29 +14,95 @@
 </p>
 
 <p align="center">
-  <i>"Welcome to the Velvet Room. This place exists between dream and reality, mind and matter — and now, inside your IDE."</i><br/>
-  <b>Four handcrafted Persona universes, per-game cinematic splash intros with synced BGM fade-out, frosted glass chat wallpapers, and a zero-dependency Linux ASAR patcher for Google Antigravity.</b>
+  <i>"Welcome to the Velvet Room. This place exists between dream and reality, mind and matter — and now, inside Google Antigravity."</i><br/>
+  <b>Five handcrafted Persona themes for Windows &amp; Linux, a built-in one-click <code>Alt + T</code> Theme Switcher inside Antigravity, per-game animated startup splash screens with BGM sync, and frosted glass chat wallpapers.</b>
 </p>
 
 ---
 
-```text
-  [VELVET ROOM] ◤ CONTRACT ESTABLISHED — ANTIGRAVITY PERSONA SUITE
-  ├─ Target    : BaseWindow / WebContentsView (Antigravity Linux 44.9.1+)
-  ├─ Universes : p3r (Dark Hour) • p4g (Midnight TV) • p5r (Showtime) • p5x (Velvet Subway)
-  ├─ Backdrop  : Separate Splash Media (bg.webm/splash.jpg + splash.mp3) & Chat Wallpaper (chat.jpg)
-  ├─ Patcher   : Pure-Node zero-deps ASAR integrity patcher (preserves all 377 unpacked entries)
-  └─ Status    : READY // Run ./switch-linux.sh <theme> + Ctrl+R for instant hot-switch
-```
+## Easy Install Guide (No Coding or GitHub Experience Needed!)
+
+> [!NOTE]
+> **100% Safe & Reversible**: Before changing anything, the installer automatically saves an untouched backup of Antigravity (`app.asar.pixel-backup`). You can go back to default Antigravity anytime with **one double-click** (`Uninstall-Windows.bat` on Windows, or `uninstall-linux.sh` on Linux).
+
+### Windows (3 Easy Steps — Just Click!)
+
+You do **not** need Git, GitHub, or any coding knowledge:
+
+1. **Install Node.js once** *(skip this if you already have Node.js)*:
+   - Go to **[nodejs.org](https://nodejs.org)** and download the green **LTS** installer.
+   - Run it and just click **Next → Next → Finish**.
+2. **Download this theme pack**:
+   - Scroll to the top of this GitHub page, click the green **`<> Code`** button, then click **`Download ZIP`**.
+   - Find the downloaded `.zip` file in your **Downloads** folder, right-click it, and click **`Extract All...`**.
+3. **Run the installer**:
+   - Open the extracted folder and **double-click `Install-Windows.bat`**.
+   - If Antigravity is open, press **`Y`** when asked to close it.
+   - Pick a number (**`1` to `10`**) for your first theme and press **Enter**.
+   - Open **Google Antigravity** and enjoy!
+
+<details>
+<summary><b>Windows troubleshooting (SmartScreen popup or Administrator permission)</b></summary>
+
+- **"Windows protected your PC" (SmartScreen)**: This appears for any open-source `.bat` script without a paid Microsoft certificate. Click **`More info`** → **`Run anyway`** (every line of `install-windows.ps1` is plain readable text right in this repo).
+- **"Administrator privileges required"**: If you installed Antigravity inside `C:\Program Files\`, simply right-click **`Install-Windows.bat`** and choose **`Run as administrator`**.
+
+</details>
 
 ---
 
-## The Four Persona Universes
+### Switch Themes Anytime — Inside Antigravity!
 
-Each Persona entry has its own **visual architecture, typography rhythm, surface treatment, and animated boot splash** — not just a palette swap.
+Once installed, you **never need to run the installer again** to change themes:
+
+| Method | How to use | Works on |
+| :--- | :--- | :--- |
+| **In-App `Themes` Button** | Click the **`Themes`** pill in the bottom-left corner next to **Settings** | Windows & Linux |
+| **Keyboard Shortcut** | Press **`Alt + T`** anywhere inside Antigravity (`Esc` to close) | Windows & Linux |
+| **Inside Settings** | Open **Settings** → click **`Persona Themes (Alt+T)`** in the sidebar | Windows & Linux |
+| **Desktop / Terminal** | Double-click **`Switch-Theme-Windows.bat`** (Windows) or run `./switch-linux.sh` (Linux) | Windows & Linux |
+
+Clicking any theme in the Velvet Room popup switches your UI **instantly** (no restart and no admin password needed). To also see the newly selected game's **startup splash animation & music**, simply quit Antigravity completely and reopen it.
+
+---
+
+### Linux (Quick Install)
+
+```bash
+git clone https://github.com/SmollJesteR/antigravity-persona-suite.git
+cd antigravity-persona-suite
+
+# Install with any starting theme: p3r | femc | p4g | p5r | p5x
+sudo ./install-linux.sh -t p3r
+```
+Quit Antigravity completely (including the system tray icon) and reopen it.
+
+<details>
+<summary><b>Optional Linux tip: add a global <code>agy-theme</code> terminal command</b></summary>
+
+```bash
+mkdir -p ~/.local/bin
+ln -sf "$(pwd)/switch-linux.sh" ~/.local/bin/agy-theme
+# Now run from any folder: agy-theme femc | agy-theme p4g | agy-theme
+```
+
+</details>
+
+---
+
+### Uninstall (Restore Default Antigravity)
+
+- **Windows**: Double-click **`Uninstall-Windows.bat`**.
+- **Linux**: Run `sudo ./uninstall-linux.sh`.
+
+---
+
+## Meet the Persona Universes
+
+Each Persona theme is handcrafted with its own visual identity, surface contrast, and custom animated startup screen — not just a color swap.
 
 <p align="center">
-  <img src="assets/persona-suite-overview.svg" alt="Persona Series Theme Suite — 4-Game Side-by-Side Comparison" width="100%" />
+  <img src="assets/persona-suite-overview.svg" alt="Persona Series Theme Suite — Side-by-Side Comparison" width="100%" />
 </p>
 
 ---
@@ -44,7 +111,7 @@ Each Persona entry has its own **visual architecture, typography rhythm, surface
 
 > *"Remember that time never waits — not even during the Dark Hour."*
 
-Melancholic underwater cobalt, razor-sharp **S.E.E.S. tactical HUD brackets**, luminous caustic cyan (`#18FCF0`), and a full-bleed **DARK HOUR 24:00 // MEMENTO MORI** animated splash sequence with synchronized audio fade-out.
+Deep-sea ultramarine cobalt, frosted underwater glass panels, luminous caustic cyan (`#18FCF0`), and a full-bleed **DARK HOUR 24:00 // MEMENTO MORI** animated boot splash.
 
 <p align="center">
   <img src="assets/p3r-intro-preview.svg" alt="Persona 3 Reload — Memento Mori Dark Hour Intro Preview" width="100%" />
@@ -54,159 +121,126 @@ Melancholic underwater cobalt, razor-sharp **S.E.E.S. tactical HUD brackets**, l
   <img src="assets/p3r-wallpaper-showcase.svg" alt="Persona 3 Reload — Frosted Glass Chat Wallpaper & S.E.E.S. HUD" width="100%" />
 </p>
 
-- **Signature Motif**: 4-corner S.E.E.S. HUD framing, translucent deep-sea frosted glass panels, skewed progress rail, and moonlight gold (`#FFE600`) accents.
-- **Hot-Switch**: `./switch-linux.sh p3r`
+- **Signature Look**: Deep cobalt frosted glass, 4-corner S.E.E.S. HUD framing, electric cyan highlights, and moonlight gold accents.
 
 ---
 
-## 02 // Persona 4 Golden (`p4g`) — *Reach Out to the Truth*
+## 02 // Persona 3 Reload FeMC (`femc`) — *Way of Life*
+
+> *"Kotone Shiomi's S.E.E.S. edition — warm velvet berry meets sakura pink & crisp white."*
+
+Crafted for **Kotone Shiomi**: comfortable dark velvet-berry frosted glass panels & sidebar paired with a luminous **Kotone Pink-to-White topbar**, plus a dedicated **WAY OF LIFE** loading screen featuring a **glowing white loading bar** and **drifting animated sakura petals**.
+
+<p align="center">
+  <img src="assets/femc-showcase.svg" alt="Persona 3 Reload FeMC — Kotone Shiomi Way of Life Showcase" width="100%" />
+</p>
+
+- **Signature Look**: Dark velvet-berry readability in chat, Kotone sakura pink (`#E0407C`) & crisp white (`#FFFFFF`) topbar, white glowing splash bar with spinning 5-petal sakura blossom.
+
+---
+
+## 03 // Persona 4 Golden / Revival (`p4g`) — *Reach Out to the Truth*
 
 > *"Tune in on a rainy midnight. Look closely into the static of the Midnight Channel."*
 
-Analog **2008 Japanese CRT broadcast** energy wrapped in mysterious **Inaba dark fog (`#16151F`)**, punctuated by **SMPTE TV test-card color bars**, subtle CRT scanlines, and bold **Broadcast Yellow (`#FFE600`)** chyrons with crisp dark-ink active states.
+Analog **Japanese CRT broadcast** styling wrapped in **Inaba midnight fog (`#16151F`)**, punctuated by **SMPTE TV test-card color bars** and bold **Broadcast Yellow (`#FFE600`)** chyrons with dark-ink active selections.
 
 <p align="center">
-  <img src="assets/p4g-showcase.svg" alt="Persona 4 Golden — Midnight Channel CRT Showcase" width="100%" />
+  <img src="assets/p4g-showcase.svg" alt="Persona 4 Golden / Revival — Midnight Channel CRT Showcase" width="100%" />
 </p>
 
-- **Signature Motif**: 5-color SMPTE broadcast stripe across chrome edges, analog CRT scanline texture, TV-yellow selection blocks (`#111116` ink for razor-sharp contrast), and Midnight Channel `CH. 04 00:00` splash intro.
-- **Hot-Switch**: `./switch-linux.sh p4g`
+- **Signature Look**: 5-color SMPTE broadcast stripe, subtle CRT scanlines, high-contrast TV yellow highlights, and `CH. 04 00:00` Midnight Channel splash intro.
 
 ---
 
-## 03 // Persona 5 Royal (`p5r`) — *Take Your Heart*
+## 04 // Persona 5 Royal (`p5r`) — *Take Your Heart*
 
 > *"Time to send a calling card and steal the show."*
 
-Rebellious **punk-zine collage** geometry: obsidian ink (`#0A0A0D`), electric **Phantom Crimson (`#D90429`)** diagonal slashes, subtle **comic halftone dot screens**, stark white cutout borders, and **Royal Gold (`#F5C400`)** Showtime accents with sleek modern typography.
+Rebellious **punk-zine collage** geometry: obsidian ink (`#0A0A0D`), electric **Phantom Crimson (`#D90429`)** diagonal slashes, subtle **comic halftone dot screens**, stark white cutout borders, and **Royal Gold (`#F5C400`)** Showtime accents.
 
 <p align="center">
   <img src="assets/p5r-showcase.svg" alt="Persona 5 Royal — Take Your Heart Punk-Zine Showcase" width="100%" />
 </p>
 
-- **Signature Motif**: High-contrast cutout borders, halftone print texture, bold slanted `SHOWTIME` star splash intro, and tactile red/gold hover highlights.
-- **Hot-Switch**: `./switch-linux.sh p5r`
+- **Signature Look**: Bold cutout borders, halftone print dots, slanted `SHOWTIME` star splash intro, and razor-sharp red/gold contrast.
 
 ---
 
-## 04 // Persona 5: The Phantom X (`p5x`) — *The Phantom X*
+## 05 // Persona 5: The Phantom X (`p5x`) — *The Phantom X*
 
 > *"Awaken your desire. Step onto the underwater Velvet Subway."*
 
-Built around **Wonder's sleek Smartphone App OS** colliding with **Merope's Underwater Velvet Subway**: stark jet-black chrome (`#0C0C10`), crisp white app bezels, metallic silver accents, a giant diagonal **`X` cross-slash** watermark, and P5X's signature tricolor triad — **P5X Crimson (`#E6001F`)**, **Highlight Gold (`#FFD026`)**, and **Velvet Subway Aqua (`#18D8F0`)**.
+Inspired by **Wonder's sleek Smartphone App OS** colliding with **Merope's Underwater Velvet Subway**: jet-black chrome (`#0C0C10`), crisp white app bezels, metallic silver accents, a giant diagonal **`X` cross-slash**, and P5X's signature triad — **P5X Crimson (`#E6001F`)**, **Highlight Gold (`#FFD026`)**, and **Velvet Subway Aqua (`#18D8F0`)**.
 
 <p align="center">
   <img src="assets/p5x-showcase.svg" alt="Persona 5: The Phantom X — Smartphone App OS & Velvet Subway Showcase" width="100%" />
 </p>
 
-- **Signature Motif**: 4-segment Shibuya transit top bar (Crimson / White / Highlight Gold / Velvet Aqua), clean monochrome OS frames, giant geometric `X` motif, and neon-lit Velvet Subway splash intro.
-- **Hot-Switch**: `./switch-linux.sh p5x`
-
----
-
-## 05 // Quick Start (Linux)
-
-### Prerequisites
-- **OS**: Linux (tested on Arch Linux with `/opt/Antigravity` v`44.9.1`)
-- **Runtime**: Node.js 18+ (`node` in `PATH` — **zero `npm install` or internet required during patching**)
-- **Optional**: `ffmpeg` if using `./set-media.sh` to auto-trim intro BGM clips
-
-### 1. Clone & Install Your Favorite Persona Universe
-```bash
-git clone https://github.com/SmollJesteR/antigravity-persona-suite.git
-cd antigravity-persona-suite
-
-# Install with any Persona theme: p3r | p4g | p5r | p5x
-sudo ./install-linux.sh -t p3r
-```
-> **Quit Antigravity completely** (including the system tray icon) and relaunch it once to load the patched `app.asar`.
-
-### 2. Instant Hot-Switch (9 Bundled Presets)
-Jump between Persona universes anytime without repacking `app.asar` — press **`Ctrl + R`** in Antigravity if CDP live-reload isn't enabled:
-```bash
-./switch-linux.sh p3r      # Persona 3 Reload (S.E.E.S. / Dark Hour)
-./switch-linux.sh p4g      # Persona 4 Golden (Midnight Channel / Inaba CRT)
-./switch-linux.sh p5r      # Persona 5 Royal (Metaverse / Punk Zine)
-./switch-linux.sh p5x      # Persona 5: The Phantom X (Phantom OS × Velvet Subway)
-./switch-linux.sh          # Interactive selector (all 9 presets)
-```
+- **Signature Look**: 4-segment Shibuya transit bar, stark monochrome OS frames, giant geometric `X` motif, and neon Velvet Subway splash intro.
 
 <details>
-<summary><b>View all 9 bundled theme presets &amp; clean uninstall command</b></summary>
+<summary><b>View all 10 bundled theme presets (5 Persona + 5 Bonus Presets)</b></summary>
 
-| Key | Visual Style | Origin |
+| Key | Theme Name | Visual Style |
 | :--- | :--- | :--- |
-| **`p3r`** | **Persona 3 Reload** — Abyssal ocean blue, `#18FCF0` cyan HUD, frosted glass | Custom (this repo) |
-| **`p4g`** | **Persona 4 Golden** — Analog CRT scanlines, SMPTE color bars, Broadcast Yellow | Custom (this repo) |
-| **`p5r`** | **Persona 5 Royal** — Punk-zine crimson slashes, halftone dots, Royal Gold | Custom (this repo) |
-| **`p5x`** | **Persona 5: The Phantom X** — Monochrome Smartphone OS, giant `X`, Velvet Aqua | Custom (this repo) |
-| **`phantom`** | **Persona 5 Pop-Art** — Crimson/obsidian hazard stripes & comic cards | `AreSet01/antigravity-theme` |
-| **`matcha`** | **Japanese Matcha Diary** — Warm moss & washi paper stationery | `AreSet01/antigravity-theme` |
-| **`doodle`** | **Comic Manga Line Art** — Monochrome ink borders & seal-red accents | `AreSet01/antigravity-theme` |
-| **`pixel`** | **8-Bit Retro Geek** — Sweetie-16 palette & CRT scanlines | `AreSet01/antigravity-theme` |
-| **`glass`** | **Liquid Glass `[Demo]`** — Aurora fluid gradients & SVG refraction | `AreSet01/antigravity-theme` |
-
-**Restore Stock Antigravity (100% Byte-for-Byte Clean Restore):**
-```bash
-sudo ./uninstall-linux.sh
-```
-Restores the untouched `app.asar` from `app.asar.pixel-backup` and removes all deployed theme folders.
+| **`p3r`** | **Persona 3 Reload** | Abyssal cobalt blue, `#18FCF0` cyan HUD, frosted glass |
+| **`femc`** | **Persona 3 Reload FeMC** | Kotone Shiomi velvet berry, pink-white topbar, white sakura splash |
+| **`p4g`** | **Persona 4 Golden / Revival** | Analog CRT scanlines, SMPTE color bars, Broadcast Yellow |
+| **`p5r`** | **Persona 5 Royal** | Punk-zine crimson slashes, halftone dots, Royal Gold |
+| **`p5x`** | **Persona 5: The Phantom X** | Monochrome Smartphone OS, giant `X`, Velvet Aqua |
+| **`phantom`** | **Phantom Gravity** | Persona 5 Pixel Pop-Art (`AreSet01/antigravity-theme`) |
+| **`matcha`** | **Matcha Gravity** | Japanese Matcha Diary (`AreSet01/antigravity-theme`) |
+| **`doodle`** | **Doodle Gravity** | Comic Manga Line Art (`AreSet01/antigravity-theme`) |
+| **`pixel`** | **Pixel Gravity** | 8-Bit Retro Sweetie-16 (`AreSet01/antigravity-theme`) |
+| **`glass`** | **Liquid Gravity `[Demo]`** | Aurora Liquid Glass (`AreSet01/antigravity-theme`) |
 
 </details>
 
 ---
 
-## 06 // Bring Your Own Media (`set-media.sh` Loadout)
+## Add Your Own Video, Wallpaper & Startup Music (Optional)
 
-To respect copyright and keep this repository clean, **no official ATLUS/SEGA videos, music tracks, or raster illustrations are bundled**. Every Persona theme looks sharp right out of the box using layered CSS gradients and motifs, and you can attach your own local media per game — **keeping the startup splash and in-app chat wallpaper completely separate**:
+To respect copyright, **no official game videos, songs, or character artworks are included in this download**. Every theme looks great right away — and if you want to add your own personal live wallpaper, chat image, or startup BGM, just drop your files into the theme folder:
 
-| File inside `<theme>-theme/` | Format | Role |
-| :--- | :--- | :--- |
-| **`bg.webm`** *(recommended)* or **`splash.jpg`** | Video loop / Still | Plays full-screen during the boot splash screen (and falls back as chat backdrop if no `chat.*` image exists) |
-| **`splash.mp3`** *(or `.ogg` / `.wav` / `.m4a`)* | Intro audio | Autoplays on startup (`autoplay-policy=no-user-gesture-required`) and fades out in sync with the splash exit |
-| **`chat.jpg`** *(or `.jpeg` / `.png` / `.webp`)* | Still image | Dedicated in-app Home & Chat wallpaper behind the frosted glass UI, served inline via `data:` / `blob:` |
+- **Windows folder**: Press `Win + R`, paste `%LOCALAPPDATA%\Programs\Antigravity\resources`, press **Enter**, then open `p3r-theme`, `femc-theme`, `p4g-theme`, `p5r-theme`, or `p5x-theme`.
+- **Linux folder**: `/opt/Antigravity/resources/<theme>-theme/` (or run `./set-media.sh` before installing).
 
-### One-Command Media Setup
-Use the bundled `set-media.sh` helper to wire up a theme's splash visual, chat wallpaper, and auto-trimmed 20.4s BGM clip (with smooth fade-in/fade-out) in one command:
-```bash
-./set-media.sh p5x \
-  --splash ~/Videos/p5x-loading.webm \
-  --chat   ~/Pictures/wonder-wallpaper.jpg \
-  --audio  ~/Music/star-shine.mp3 \
-  --start  0
-```
+Simply name your files like this:
 
-> [!TIP]
-> **Linux Electron Video Codec Tip**: Bundled Electron `libffmpeg.so` on Linux reliably decodes **VP9 `.webm`**, whereas some H.264 `.mp4` streams may not render. If your splash video is `.mp4`, convert it cleanly with:
-> ```bash
-> ffmpeg -i input.mp4 -c:v libvpx-vp9 -crf 30 -b:v 0 -an -vf "scale=1920:-2" splash.webm
-> ```
+| File Name | What it does |
+| :--- | :--- |
+| **`bg.webm`** *(recommended)* or **`splash.jpg`** | Plays on the **startup loading screen** (and also as a live wallpaper inside the app if you don't add a `chat.jpg`) |
+| **`chat.jpg`** *(or `.png` / `.webp`)* | Optional **separate still wallpaper** used inside Home & Chat behind the frosted glass UI |
+| **`splash.mp3`** *(or `.ogg` / `.wav` / `.m4a`)* | **Startup music** that plays automatically during the loading screen and fades out smoothly when Antigravity opens |
 
 <details>
-<summary><b>Customize splash screen duration per theme</b></summary>
+<summary><b>Advanced media tips (Linux <code>set-media.sh</code>, VP9 conversion &amp; splash duration)</b></summary>
 
-Inside any theme CSS file (`p3r.css`, `p4g.css`, `p5r.css`, or `p5x.css`), adjust `--p3r-splash-ms` inside `:root`:
-```css
-:root {
-  /* Minimum splash hold in ms (e.g. 7000ms + 700ms fade-out = 7.7s; click SKIP anytime) */
-  --p3r-splash-ms: 7000;
-}
-```
+- **Linux 1-command helper** (auto-trims intro BGM with smooth fade-in/fade-out):
+  ```bash
+  ./set-media.sh femc --splash ~/Videos/kotone.webm --chat ~/Pictures/kotone.jpg --audio ~/Music/intro.mp3 --start 0
+  ```
+- **Video won't play on Linux?** Electron's bundled `libffmpeg` on Linux plays **VP9 `.webm`** most reliably. Convert `.mp4` with:
+  ```bash
+  ffmpeg -i input.mp4 -c:v libvpx-vp9 -crf 30 -b:v 0 -an -vf "scale=1920:-2" bg.webm
+  ```
+- **Change loading screen duration**: Open `<theme>.css` and edit `--p3r-splash-ms: 8000;` inside `:root` (time in milliseconds; e.g., `8500` = 8.5 seconds; you can always click **SKIP ▸** early).
 
 </details>
 
 ---
 
-## Architecture Highlights
+## Technical Highlights
 
-- **Integrity-Safe Pure-Node ASAR Patcher** ([`patch/patchAsar.js`](patch/patchAsar.js)): Patches only `dist/utils.js`, `dist/ipcHandlers.js`, and `dist/pixelTheme.js` while preserving all `377` `app.asar.unpacked` native entries and SHA-256 block hashes.
-- **Antigravity `44.9.1+` Runtime Engine** ([`patch/pixelTheme.js`](patch/pixelTheme.js)): Targets `getHubWebContents(win)` on `BaseWindow` + `loadHubWindowUrl`, strips opaque `color(srgb ...)` `--shell-canvas` backdrops via an adaptive watchdog, serves chat wallpapers inline via `data:` / `blob:` (avoiding `https://127.0.0.1` mixed-content blocks), and renders theme-matched splash HUD presets for `p3r`, `p4g`, `p5r`, and `p5x`.
+- **Zero-Dependency Pure-Node ASAR Patcher** ([`patch/patchAsar.js`](patch/patchAsar.js)): Patches only `dist/utils.js`, `dist/ipcHandlers.js`, and `dist/pixelTheme.js` while preserving all `app.asar.unpacked` native binaries and SHA-256 integrity hashes — works identically on Windows and Linux without `npm install`.
+- **Antigravity `44.9.1+` Engine** ([`patch/pixelTheme.js`](patch/pixelTheme.js)): Targets `BaseWindow` + `WebContentsView` (`getHubWebContents`), embeds the Velvet Room `Alt + T` Theme Switcher via native Electron `console-message` IPC, serves in-app wallpapers via inline `data:` / `blob:` payloads to bypass `https://127.0.0.1` mixed-content rules, and enables `autoplay-policy=no-user-gesture-required` for instant startup BGM.
 
 ---
 
 ## Credits & Licenses
 
-- **Base Theme Engine & Upstream Presets (`phantom`, `matcha`, `doodle`, `pixel`, `glass`)**: Built upon **[AreSet01/antigravity-theme](https://github.com/AreSet01/antigravity-theme)**, licensed under the **MIT License** — see [LICENSE](LICENSE).
+- **Base Theme Engine & Upstream Presets (`phantom`, `matcha`, `doodle`, `pixel`, `glass`)**: Built upon **[AreSet01/antigravity-theme](https://github.com/AreSet01/antigravity-theme)** under the **MIT License** — see [LICENSE](LICENSE).
 - **Fusion Pixel Font** (bundled inside `phantom`, `matcha`, `doodle`, and `pixel` presets): Licensed under the **SIL Open Font License 1.1** (`LICENSE-OFL.txt` inside each preset's `fonts/` directory).
 - **Animated Vector Artwork in `assets/`**: Original SVG designs created specifically for this repository.
 

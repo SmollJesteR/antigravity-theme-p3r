@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="Persona 3 Reload FeMC Kotone Shiomi Animated Theme Showcase">
+  <defs>
+    <linearGradient id="femcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D0822"/>
+      <stop offset="50%" stop-color="#240615"/>
+      <stop offset="100%" stop-color="#620B34"/>
+    </linearGradient>
+    <linearGradient id="femcSlash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5A99"/>
+      <stop offset="55%" stop-color="#E0407C"/>
+      <stop offset="100%" stop-color="#B5125A"/>
+    </linearGradient>
+    <linearGradient id="femcTopbar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E0407C"/>
+      <stop offset="58%" stop-color="#F0669C"/>
+      <stop offset="100%" stop-color="#FFC6DE"/>
+    </linearGradient>
+    <linearGradient id="femcWhiteBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE8F2"/>
+      <stop offset="40%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <clipPath id="femcFrame">
+      <rect x="24" y="20" width="1152" height="346" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="460" rx="16" fill="#14030C"/>
+
+  <g clip-path="url(#femcFrame)">
+    <rect x="24" y="20" width="1152" height="346" fill="url(#femcBg)"/>
+
+    <!-- Kotone Pink-White Topbar Accent -->
+    <rect x="24" y="20" width="1152" height="8" fill="url(#femcTopbar)"/>
+    <line x1="24" y1="28" x2="1176" y2="28" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="1.5"/>
+
+    <!-- Diagonal Kotone Sakura Ribbons on Right -->
+    <polygon points="735,20 1176,20 1176,366 645,366" fill="url(#femcSlash)"/>
+    <polygon points="710,20 735,20 645,366 620,366" fill="#FFFFFF" fill-opacity="0.92"/>
+    <polygon points="995,20 1176,20 1176,366 895,366" fill="#98154F" fill-opacity="0.55"/>
+
+    <!-- Rotating Large Sakura Blossom Emblem -->
+    <g transform="translate(955,182)">
+      <circle r="108" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="10 8">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="80" fill="none" stroke="#FFD1E3" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="5 9">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/>
+      </circle>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+        <ellipse cx="0" cy="-34" rx="15" ry="26" fill="#FFFFFF"/>
+        <ellipse cx="0" cy="-34" rx="15" ry="26" fill="#FFFFFF" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-34" rx="15" ry="26" fill="#FFFFFF" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-34" rx="15" ry="26" fill="#FFFFFF" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-34" rx="15" ry="26" fill="#FFFFFF" transform="rotate(288)"/>
+        <circle r="11" fill="#E0407C" stroke="#FFE4F0" stroke-width="2.5"/>
+      </g>
+    </g>
+
+    <!-- Drifting Animated Sakura Petals -->
+    <g fill="#FFFFFF" fill-opacity="0.88">
+      <ellipse cx="260" cy="60" rx="5" ry="9" transform="rotate(25 260 60)">
+        <animateTransform attributeName="transform" type="translate" values="0,-20;-90,340" dur="6.2s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="520" cy="40" rx="4.5" ry="8" fill="#FFD1E4">
+        <animateTransform attributeName="transform" type="translate" values="0,-10;-110,350" dur="5.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="820" cy="30" rx="5.5" ry="9.5">
+        <animateTransform attributeName="transform" type="translate" values="0,-20;-130,360" dur="7.0s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="1080" cy="50" rx="4" ry="7.5" fill="#FFE4F0">
+        <animateTransform attributeName="transform" type="translate" values="0,-15;-100,345" dur="5.8s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- Left Splash Typography HUD -->
+    <g transform="translate(76,108)">
+      <text x="0" y="18" font-family="monospace" font-size="12.5" font-weight="800" letter-spacing="4" fill="#FF6BA8">♪ S.E.E.S. // KOTONE SHIOMI • 24:00</text>
+
+      <text x="4" y="96" font-family="'Arial Black', Impact, sans-serif" font-size="66" font-weight="900" font-style="italic" letter-spacing="3" fill="#98154F">WAY OF LIFE</text>
+      <text x="0" y="92" font-family="'Arial Black', Impact, sans-serif" font-size="66" font-weight="900" font-style="italic" letter-spacing="3" fill="#FFF5F9">WAY OF LIFE</text>
+
+      <!-- Pure White Luminous Skewed Loading Bar + Spinning Mini Sakura -->
+      <g transform="translate(4,122) skewX(-24)">
+        <rect x="0" y="0" width="440" height="8" fill="#FFFFFF" fill-opacity="0.24" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1"/>
+        <rect x="0" y="0" width="440" height="8" fill="url(#femcWhiteBar)">
+          <animate attributeName="width" values="24;440;440" keyTimes="0;0.82;1" dur="5.2s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+      <g transform="translate(466,126)">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite"/>
+          <ellipse cx="0" cy="-7" rx="3.4" ry="5.6" fill="#FFFFFF"/>
+          <ellipse cx="0" cy="-7" rx="3.4" ry="5.6" fill="#FFFFFF" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-7" rx="3.4" ry="5.6" fill="#FFFFFF" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-7" rx="3.4" ry="5.6" fill="#FFFFFF" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-7" rx="3.4" ry="5.6" fill="#FFFFFF" transform="rotate(288)"/>
+          <circle r="2.4" fill="#E0407C"/>
+        </g>
+      </g>
+
+      <text x="2" y="160" font-family="monospace" font-size="12" font-weight="700" letter-spacing="3" fill="#FFD1E3">WIPING ALL OUT // INITIALIZING TERMINAL...</text>
+    </g>
+
+    <!-- Bottom Right Controls -->
+    <g transform="translate(836,302)">
+      <g transform="skewX(-12)">
+        <rect x="0" y="0" width="170" height="34" fill="#240615" fill-opacity="0.84" stroke="#FF6BA8" stroke-width="1.3"/>
+      </g>
+      <rect x="14" y="14" width="3" height="10" fill="#FFFFFF">
+        <animate attributeName="height" values="4;14;6;12;4" dur="0.9s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="20;10;18;12;20" dur="0.9s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="20" y="10" width="3" height="14" fill="#FF6BA8">
+        <animate attributeName="height" values="14;5;15;7;14" dur="0.75s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="10;19;9;17;10" dur="0.75s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="26" y="13" width="3" height="11" fill="#FFD1E3">
+        <animate attributeName="height" values="6;13;4;14;6" dur="1.05s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="18;11;20;10;18" dur="1.05s" repeatCount="indefinite"/>
+      </rect>
+      <text x="38" y="21" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#FFF5F9">♪ BGM READY</text>
+
+      <g transform="translate(186,0)">
+        <g transform="skewX(-12)">
+          <rect x="0" y="0" width="112" height="34" fill="#E0407C" stroke="#FFD1E3" stroke-width="1.2"/>
+        </g>
+        <text x="53" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="900" letter-spacing="2.5" fill="#FFFFFF">SKIP ▸</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="24" y="20" width="1152" height="346" rx="12" fill="none" stroke="#FF6BA8" stroke-opacity="0.70" stroke-width="1.5"/>
+
+  <!-- Bottom Color Palette Strip -->
+  <g transform="translate(24,382)">
+    <rect width="1152" height="60" rx="10" fill="#1F0513" stroke="#FF6BA8" stroke-opacity="0.35"/>
+    <g transform="translate(18,12)">
+      <rect width="28" height="36" rx="4" fill="#2D071B" stroke="#FF6BA8" stroke-opacity="0.6"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="800" fill="#FFF5F9">#2D071B</text><text x="38" y="31" font-family="sans-serif" font-size="11" fill="#CC688C">Velvet Berry</text>
+    </g>
+    <g transform="translate(194,12)">
+      <rect width="28" height="36" rx="4" fill="#B5125A"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="800" fill="#FF6BA8">#B5125A</text><text x="38" y="31" font-family="sans-serif" font-size="11" fill="#CC688C">Crimson Rose</text>
+    </g>
+    <g transform="translate(366,12)">
+      <rect width="28" height="36" rx="4" fill="#E0407C"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="800" fill="#E0407C">#E0407C</text><text x="38" y="31" font-family="sans-serif" font-size="11" fill="#CC688C">Kotone Pink</text>
+    </g>
+    <g transform="translate(540,12)">
+      <rect width="28" height="36" rx="4" fill="#FF6BA8"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="800" fill="#FF8EB6">#FF6BA8</text><text x="38" y="31" font-family="sans-serif" font-size="11" fill="#CC688C">Sakura Glow</text>
+    </g>
+    <g transform="translate(714,12)">
+      <rect width="28" height="36" rx="4" fill="#FFFFFF"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="800" fill="#FFFFFF">#FFFFFF</text><text x="38" y="31" font-family="sans-serif" font-size="11" fill="#CC688C">Sakura White</text>
+    </g>
+    <text x="1132" y="35" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#FFD1E3">Alt+T  •  agy-theme femc</text>
+  </g>
+</svg>

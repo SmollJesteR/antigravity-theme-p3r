@@ -45,7 +45,7 @@ while [[ $# -gt 0 ]]; do
       echo "Usage: sudo ./install-linux.sh [options]"
       echo ""
       echo "Options:"
-      echo "  -t, --theme <name>      Theme: p3r (default), p4g, p5r, p5x, phantom, matcha, doodle, pixel, glass"
+      echo "  -t, --theme <name>      Theme: p3r (default), femc, p4g, p5r, p5x, phantom, matcha, doodle, pixel, glass"
       echo "  -r, --resources <path>  Path to Antigravity resources dir (default: /opt/Antigravity/resources)"
       echo "  -k, --kill              Terminate running Antigravity before patching"
       echo "  -h, --help              Show help"
@@ -64,6 +64,11 @@ case "${THEME_LOWER%-theme}" in
     THEME_NAME="p3r-theme"
     THEME_TITLE="PERSONA 3 RELOAD (S.E.E.S. / Dark Hour)"
     THEME_COLOR="${CYAN}"
+    ;;
+  femc|p3rfemc|p3r-femc|kotone|p3p)
+    THEME_NAME="femc-theme"
+    THEME_TITLE="PERSONA 3 RELOAD FeMC (Kotone Shiomi)"
+    THEME_COLOR="${MAGENTA}"
     ;;
   p4g|persona4|golden|inaba)
     THEME_NAME="p4g-theme"
@@ -106,7 +111,7 @@ case "${THEME_LOWER%-theme}" in
     THEME_COLOR="${BLUE}"
     ;;
   *)
-    fail "Unknown theme '$THEME'. Valid: p3r, p4g, p5r, p5x, phantom, matcha, doodle, pixel, glass"
+    fail "Unknown theme '$THEME'. Valid: p3r, femc, p4g, p5r, p5x, phantom, matcha, doodle, pixel, glass"
     ;;
 esac
 
@@ -143,7 +148,7 @@ node "$PATCHER" "$ASAR" "$NEW_ASAR" "$INJECTOR"
 chmod 644 "$NEW_ASAR"
 mv -f "$NEW_ASAR" "$ASAR"
 
-ALL_THEMES=('p3r-theme' 'p4g-theme' 'p5r-theme' 'p5x-theme' 'phantom-theme' 'matcha-theme' 'doodle-theme' 'pixel-theme' 'glass-theme')
+ALL_THEMES=('p3r-theme' 'femc-theme' 'p4g-theme' 'p5r-theme' 'p5x-theme' 'phantom-theme' 'matcha-theme' 'doodle-theme' 'pixel-theme' 'glass-theme')
 for t in "${ALL_THEMES[@]}"; do
   src="$SCRIPT_DIR/$t"
   if [[ -d "$src" ]]; then

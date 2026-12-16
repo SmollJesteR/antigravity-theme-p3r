@@ -114,7 +114,9 @@ function readThemeCss() {
         let target = null;
 
         // 1. 精准按主题目录前缀匹配对应的 CSS 文件
-        if (themeBase.includes("p3r")) {
+        if (themeBase.includes("femc")) {
+            target = path.join(themeDir, "femc.css");
+        } else if (themeBase.includes("p3r")) {
             target = path.join(themeDir, "p3r.css");
         } else if (themeBase.includes("p4g")) {
             target = path.join(themeDir, "p4g.css");
@@ -550,6 +552,7 @@ function syncLiveWallpaper(wc) {
         console.error("[pixel-theme] syncLiveWallpaper failed:", e);
     }
 }
+
 
 
 /**
@@ -3459,6 +3462,341 @@ const GLASS_QUALITY_JS = `(() => {
   return 'installed';
 })()`;
 
+// ---------------------------------------------------------------------------
+// In-App Velvet Room Theme Switcher (Alt+T + "Themes" button near Settings)
+// ---------------------------------------------------------------------------
+const THEME_CATALOG = [
+    { id: "p3r-theme",     group: "persona", name: "Persona 3 Reload",      tag: "Dark Hour • Memento Mori",    colors: ["#000836", "#0048D9", "#18FCF0"] },
+    { id: "femc-theme",    group: "persona", name: "Persona 3 Reload FeMC", tag: "Kotone Shiomi • Way of Life", colors: ["#2D071B", "#E0407C", "#FFFFFF"] },
+    { id: "p4g-theme",     group: "persona", name: "Persona 4 Golden",      tag: "Midnight Channel • Inaba",    colors: ["#16151F", "#FFE600", "#00D4FF"] },
+    { id: "p5r-theme",     group: "persona", name: "Persona 5 Royal",       tag: "Punk Zine • Showtime",        colors: ["#0A0A0D", "#D90429", "#F5C400"] },
+    { id: "p5x-theme",     group: "persona", name: "Persona 5: Phantom X",  tag: "Phantom OS • Velvet Subway",  colors: ["#0C0C10", "#E6001F", "#18D8F0"] },
+    { id: "phantom-theme", group: "extra",   name: "Phantom Pixel",         tag: "P5 Pixel Pop-Art",            colors: ["#141418", "#D90429", "#FACC15"] },
+    { id: "matcha-theme",  group: "extra",   name: "Matcha Diary",          tag: "Japanese Stationery",         colors: ["#263226", "#6B8E23", "#F4EFE6"] },
+    { id: "doodle-theme",  group: "extra",   name: "Manga Doodle",          tag: "Monochrome Line Art",         colors: ["#18181B", "#E11D48", "#FAFAFA"] },
+    { id: "pixel-theme",   group: "extra",   name: "8-Bit Pixel",           tag: "Retro Sweetie-16",            colors: ["#1A1C2C", "#3B5DC9", "#73EFF7"] },
+    { id: "glass-theme",   group: "extra",   name: "Liquid Glass",          tag: "Aurora Refraction",           colors: ["#0F172A", "#38BDF8", "#A855F7"] },
+];
+
+function getInstalledThemeCatalog() {
+    const resources = process.resourcesPath || "";
+    const out = [];
+    for (const item of THEME_CATALOG) {
+        if (fs.existsSync(path.join(resources, item.id))) {
+            out.push(item);
+        }
+    }
+    return out;
+}
+
+function buildThemeSwitcherJs() {
+    const active = path.basename(getThemeDir());
+    const themes = getInstalledThemeCatalog();
+    const payload = JSON.stringify({ active, themes });
+    return `(() => {
+  const DATA = ${payload};
+  window.__pxThemeData = DATA;
+
+  if (!document.getElementById('px-ts-style')) {
+    const st = document.createElement('style');
+    st.id = 'px-ts-style';
+    st.textContent = \`
+      #px-ts-fab {
+        position: fixed !important;
+        left: 106px !important;
+        bottom: 10px !important;
+        z-index: 2147483630 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        height: 28px !important;
+        padding: 0 11px !important;
+        border-radius: 999px !important;
+        border: 1px solid rgba(255,255,255,0.38) !important;
+        background: rgba(14, 16, 28, 0.72) !important;
+        color: #FFFFFF !important;
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+        font-size: 11.5px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.4px !important;
+        cursor: pointer !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.38) !important;
+        transition: transform .15s ease, background .15s ease, border-color .15s ease !important;
+      }
+      #px-ts-fab:hover {
+        transform: translateY(-1px) !important;
+        background: rgba(255,255,255,0.20) !important;
+        border-color: #FFFFFF !important;
+      }
+      #px-ts-backdrop {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 2147483635 !important;
+        display: none !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(5, 7, 15, 0.68) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+      }
+      #px-ts-backdrop.open { display: flex !important; }
+      #px-ts-modal {
+        width: min(640px, 92vw) !important;
+        max-height: 84vh !important;
+        overflow-y: auto !important;
+        border-radius: 14px !important;
+        border: 1.5px solid rgba(255,255,255,0.28) !important;
+        background: rgba(12, 14, 24, 0.94) !important;
+        color: #F8FAFC !important;
+        padding: 20px 22px 18px !important;
+        box-shadow: 0 22px 60px rgba(0,0,0,0.68) !important;
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+      }
+      #px-ts-head {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        margin-bottom: 14px !important;
+        padding-bottom: 10px !important;
+        border-bottom: 1px solid rgba(255,255,255,0.14) !important;
+      }
+      #px-ts-title {
+        font-size: 14px !important;
+        font-weight: 800 !important;
+        letter-spacing: 1.8px !important;
+        text-transform: uppercase !important;
+        color: #FFFFFF !important;
+      }
+      #px-ts-close {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 8px !important;
+        border: 1px solid rgba(255,255,255,0.22) !important;
+        background: rgba(255,255,255,0.08) !important;
+        color: #FFFFFF !important;
+        font-size: 16px !important;
+        line-height: 1 !important;
+        cursor: pointer !important;
+        box-shadow: none !important;
+      }
+      #px-ts-close:hover { background: rgba(255,255,255,0.22) !important; }
+      .px-ts-sec {
+        font-size: 10.5px !important;
+        font-weight: 800 !important;
+        letter-spacing: 1.6px !important;
+        text-transform: uppercase !important;
+        color: #94A3B8 !important;
+        margin: 12px 0 8px !important;
+      }
+      .px-ts-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      .px-ts-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+        padding: 11px 13px !important;
+        border-radius: 10px !important;
+        border: 1.5px solid rgba(255,255,255,0.14) !important;
+        background: rgba(255,255,255,0.05) !important;
+        color: #FFFFFF !important;
+        text-align: left !important;
+        cursor: pointer !important;
+        box-shadow: none !important;
+        transition: transform .12s ease, border-color .12s ease, background .12s ease !important;
+      }
+      .px-ts-card:hover {
+        transform: translateY(-2px) !important;
+        border-color: rgba(255,255,255,0.65) !important;
+        background: rgba(255,255,255,0.11) !important;
+      }
+      .px-ts-card.active {
+        border-color: #FFFFFF !important;
+        background: rgba(255,255,255,0.16) !important;
+        box-shadow: 0 0 0 1px rgba(255,255,255,0.4) !important;
+      }
+      .px-ts-row {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+      }
+      .px-ts-name { font-size: 13px !important; font-weight: 800 !important; color: #FFFFFF !important; }
+      .px-ts-badge {
+        font-size: 9.5px !important;
+        font-weight: 800 !important;
+        letter-spacing: 1px !important;
+        padding: 2px 7px !important;
+        border-radius: 999px !important;
+        background: #FFFFFF !important;
+        color: #0B0D18 !important;
+      }
+      .px-ts-tag { font-size: 11px !important; color: #CBD5E1 !important; }
+      .px-ts-swatches { display: flex !important; gap: 5px !important; width: 100% !important; margin-top: 2px !important; }
+      .px-ts-sw { height: 5px !important; flex: 1 !important; border-radius: 99px !important; border: 1px solid rgba(255,255,255,0.22) !important; }
+      .px-ts-extra { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; }
+      .px-ts-pill {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 7px !important;
+        padding: 6px 11px !important;
+        border-radius: 999px !important;
+        border: 1px solid rgba(255,255,255,0.18) !important;
+        background: rgba(255,255,255,0.06) !important;
+        color: #F8FAFC !important;
+        font-size: 11.5px !important;
+        font-weight: 700 !important;
+        cursor: pointer !important;
+        box-shadow: none !important;
+      }
+      .px-ts-pill:hover { background: rgba(255,255,255,0.16) !important; border-color: #FFFFFF !important; }
+      .px-ts-pill.active { background: #FFFFFF !important; color: #0B0D18 !important; border-color: #FFFFFF !important; }
+      .px-ts-dot { width: 9px !important; height: 9px !important; border-radius: 50% !important; display: inline-block !important; border: 1px solid rgba(255,255,255,0.5) !important; }
+      #px-ts-foot {
+        margin-top: 14px !important;
+        padding-top: 10px !important;
+        border-top: 1px solid rgba(255,255,255,0.12) !important;
+        font-size: 11px !important;
+        color: #94A3B8 !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        flex-wrap: wrap !important;
+      }
+      #px-ts-settings-btn {
+        width: calc(100% - 16px) !important;
+        margin: 8px 8px 4px !important;
+        padding: 7px 10px !important;
+        border-radius: 8px !important;
+        border: 1px solid rgba(255,255,255,0.28) !important;
+        background: rgba(255,255,255,0.09) !important;
+        color: #FFFFFF !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        text-align: left !important;
+        cursor: pointer !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        box-shadow: none !important;
+      }
+      #px-ts-settings-btn:hover { background: rgba(255,255,255,0.20) !important; border-color: #FFFFFF !important; }
+    \`;
+    document.head.appendChild(st);
+  }
+
+  const pickTheme = (id) => {
+    const bd = document.getElementById('px-ts-backdrop');
+    if (bd) bd.classList.remove('open');
+    console.log('[px-switch-theme] ' + id);
+  };
+
+  const renderModal = () => {
+    let bd = document.getElementById('px-ts-backdrop');
+    if (!bd) {
+      bd = document.createElement('div');
+      bd.id = 'px-ts-backdrop';
+      bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+      document.body.appendChild(bd);
+    }
+    const cur = (window.__pxThemeData && window.__pxThemeData.active) || '';
+    const list = (window.__pxThemeData && window.__pxThemeData.themes) || [];
+    const personas = list.filter((t) => t.group === 'persona');
+    const extras = list.filter((t) => t.group !== 'persona');
+
+    const modal = document.createElement('div');
+    modal.id = 'px-ts-modal';
+    modal.innerHTML =
+      '<div id="px-ts-head"><div id="px-ts-title">&#9670; Velvet Room // Theme Switcher</div><button id="px-ts-close" type="button" title="Close (Esc)">&times;</button></div>' +
+      '<div class="px-ts-sec">Persona Series</div><div class="px-ts-grid" id="px-ts-pgrid"></div>' +
+      (extras.length ? '<div class="px-ts-sec">Extra Presets</div><div class="px-ts-extra" id="px-ts-egrid"></div>' : '') +
+      '<div id="px-ts-foot"><span>Click any theme for instant switch (no sudo)</span><span>Shortcut: Alt + T</span></div>';
+
+    bd.innerHTML = '';
+    bd.appendChild(modal);
+
+    modal.querySelector('#px-ts-close').addEventListener('click', () => bd.classList.remove('open'));
+    const pg = modal.querySelector('#px-ts-pgrid');
+    for (const t of personas) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'px-ts-card' + (t.id === cur ? ' active' : '');
+      btn.innerHTML =
+        '<div class="px-ts-row"><span class="px-ts-name">' + t.name + '</span>' +
+        (t.id === cur ? '<span class="px-ts-badge">ACTIVE</span>' : '') + '</div>' +
+        '<div class="px-ts-tag">' + t.tag + '</div>' +
+        '<div class="px-ts-swatches">' + t.colors.map((c) => '<span class="px-ts-sw" style="background:' + c + '"></span>').join('') + '</div>';
+      btn.addEventListener('click', () => pickTheme(t.id));
+      pg.appendChild(btn);
+    }
+    const eg = modal.querySelector('#px-ts-egrid');
+    if (eg) {
+      for (const t of extras) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-ts-pill' + (t.id === cur ? ' active' : '');
+        btn.innerHTML = '<span class="px-ts-dot" style="background:' + t.colors[1] + '"></span>' + t.name;
+        btn.addEventListener('click', () => pickTheme(t.id));
+        eg.appendChild(btn);
+      }
+    }
+  };
+
+  const toggleModal = () => {
+    renderModal();
+    const bd = document.getElementById('px-ts-backdrop');
+    if (bd) bd.classList.toggle('open');
+  };
+
+  if (!document.getElementById('px-ts-fab')) {
+    const fab = document.createElement('button');
+    fab.id = 'px-ts-fab';
+    fab.type = 'button';
+    fab.title = 'Switch Persona Theme (Alt+T)';
+    fab.innerHTML = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="4.5" cy="4.5" r="3" fill="#18FCF0"/><circle cx="11.5" cy="4.5" r="3" fill="#FF6BA8"/><circle cx="4.5" cy="11.5" r="3" fill="#FFE600"/><circle cx="11.5" cy="11.5" r="3" fill="#E6001F"/></svg><span>Themes</span>';
+    fab.addEventListener('click', toggleModal);
+    document.body.appendChild(fab);
+  }
+
+  // Also inject a "Persona Themes" button into Settings sidebar whenever Settings opens
+  const injectIntoSettings = () => {
+    const side = document.querySelector('.settings-modal-container .bg-sidebar');
+    if (side && !document.getElementById('px-ts-settings-btn')) {
+      const b = document.createElement('button');
+      b.id = 'px-ts-settings-btn';
+      b.type = 'button';
+      b.innerHTML = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="4.5" cy="4.5" r="3" fill="#18FCF0"/><circle cx="11.5" cy="4.5" r="3" fill="#FF6BA8"/><circle cx="4.5" cy="11.5" r="3" fill="#FFE600"/><circle cx="11.5" cy="11.5" r="3" fill="#E6001F"/></svg><span>Persona Themes (Alt+T)</span>';
+      b.addEventListener('click', toggleModal);
+      side.appendChild(b);
+    }
+  };
+
+  if (!window.__pxThemeSwitcherBound) {
+    window.__pxThemeSwitcherBound = true;
+    window.addEventListener('keydown', (e) => {
+      if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 't' || e.key === 'T')) {
+        e.preventDefault();
+        toggleModal();
+      } else if (e.key === 'Escape') {
+        const bd = document.getElementById('px-ts-backdrop');
+        if (bd && bd.classList.contains('open')) bd.classList.remove('open');
+      }
+    });
+    const mo = new MutationObserver(() => injectIntoSettings());
+    mo.observe(document.body, { childList: true, subtree: true });
+    injectIntoSettings();
+  }
+
+  return 'installed';
+})()`;
+}
+
 /**
  * Injects the pixel theme stylesheet into a window's web contents.
  * Re-injects on every dom-ready so in-app navigations stay themed.
@@ -3583,6 +3921,9 @@ function attachPixelTheme(win) {
                     }
                 })
                 .catch((e) => console.error("[pixel-theme] settings modal controller failed:", e));
+            // In-App Velvet Room Theme Switcher (Alt+T + Themes button near Settings & inside Settings)
+            wc.executeJavaScript(buildThemeSwitcherJs(), true)
+                .catch((e) => console.error("[pixel-theme] theme switcher failed:", e));
             // Inline comment hover tracker O(1) probe to eliminate 950ms mousemove reflows.
             wc.executeJavaScript(COMMENT_TRACKER_OPT_JS, true)
                 .then((r) => {
@@ -3616,9 +3957,33 @@ function attachPixelTheme(win) {
         });
         syncTitleBarOverlay(win);
 
-        // Intercept glass tuning panel persistence message: [px-glass] { ... }
+        // Intercept theme switcher & glass tuning panel persistence messages
         wc.on("console-message", (...args) => {
-            const msg = args.find((a) => typeof a === "string" && a.startsWith("[px-glass] "));
+            const rawMsg =
+                args.find((a) => typeof a === "string") ||
+                (args[0] && typeof args[0].message === "string" ? args[0].message : "") ||
+                "";
+            if (rawMsg.startsWith("[px-switch-theme] ")) {
+                try {
+                    const nextTheme = rawMsg.slice(18).trim();
+                    const resources = process.resourcesPath || "";
+                    if (/^[a-z0-9-]+-theme$/.test(nextTheme) && fs.existsSync(path.join(resources, nextTheme))) {
+                        const activeFile = path.join(resources, "active-theme.json");
+                        fs.writeFileSync(activeFile, JSON.stringify({ theme: nextTheme }) + "\n", "utf-8");
+                        cssReadCache.path = null;
+                        cssReadCache.css = null;
+                        fontCssCache.clear();
+                        syncTitleBarOverlay(win);
+                        if (!wc.isDestroyed()) {
+                            wc.reload();
+                        }
+                    }
+                } catch (e) {
+                    console.error("[pixel-theme] failed to switch theme:", e);
+                }
+                return;
+            }
+            const msg = rawMsg.startsWith("[px-glass] ") ? rawMsg : null;
             if (!msg) return;
             try {
                 const jsonStr = msg.slice(11);
@@ -4028,12 +4393,15 @@ function attachHydrationWatchdog(win, opts) {
 
 function getPixelLoadingHtml(isLight) {
     const themeBase = path.basename(getThemeDir()).toLowerCase();
-    if (themeBase.includes("p3r")) {
-        const bg = isLight ? "#F2FAFF" : "#000836";
-        const accent = isLight ? "#0030B4" : "#18FCF0";
-        const cobalt = isLight ? "#0C6CCC" : "#0048D9";
-        const text = isLight ? "#05070D" : "#FCFCFC";
-        const sub = isLight ? "#1E4B8F" : "#A6E9FF";
+    if (themeBase.includes("femc") || themeBase.includes("p3r")) {
+        const isFemc = themeBase.includes("femc");
+        const bg = isFemc ? (isLight ? "#FFF4F8" : "#240615") : (isLight ? "#F2FAFF" : "#000836");
+        const accent = isFemc ? (isLight ? "#B5125A" : "#FF6BA8") : (isLight ? "#0030B4" : "#18FCF0");
+        const cobalt = isFemc ? (isLight ? "#E0407C" : "#B5125A") : (isLight ? "#0C6CCC" : "#0048D9");
+        const text = isFemc ? (isLight ? "#260616" : "#FFF5F9") : (isLight ? "#05070D" : "#FCFCFC");
+        const sub = isFemc ? (isLight ? "#98154F" : "#FFD1E3") : (isLight ? "#1E4B8F" : "#A6E9FF");
+        const topGrad = isFemc ? (isLight ? "#FFD8E8" : "#E0407C") : (isLight ? "#D8F6FF" : "#0C6CCC");
+        const midGrad = isFemc ? (isLight ? "#FFF4F8" : "#B5125A") : (isLight ? "#F2FAFF" : "#0030B4");
         return `
 <!DOCTYPE html>
 <html>
@@ -4043,7 +4411,7 @@ function getPixelLoadingHtml(isLight) {
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: linear-gradient(170deg, ${isLight ? "#D8F6FF" : "#0C6CCC"} 0%, ${isLight ? "#F2FAFF" : "#0030B4"} 42%, ${bg} 100%);
+    background: linear-gradient(170deg, ${topGrad} 0%, ${midGrad} 42%, ${bg} 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -4220,6 +4588,44 @@ function splashMinMs() {
 }
 
 const PERSONA_SPLASH_PRESETS = {
+    femc: {
+        bg: "#240615",
+        fallback: "linear-gradient(155deg,#E0407C 0%,#B5125A 42%,#3D0822 100%)",
+        accent: "#FF6BA8",
+        barGrad: "linear-gradient(90deg,#FFE8F2 0%,#FFFFFF 35%,#FFFFFF 100%)",
+        subColor: "#FFD1E3",
+        kicker: "&#9834; S.E.E.S. // KOTONE SHIOMI &bull; 24:00",
+        title: "WAY OF LIFE",
+        sub: "WIPING ALL OUT // INITIALIZING TERMINAL&hellip;",
+        extraStyle: [
+            ".t{text-shadow:4px 4px 0 #98154F,0 0 28px rgba(255,107,168,.48)}",
+            ".bar{height:7px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.52);box-shadow:0 0 18px rgba(255,255,255,.30)}",
+            ".fill{background:linear-gradient(90deg,#FFE8F2 0%,#FFFFFF 35%,#FFFFFF 100%);box-shadow:0 0 16px rgba(255,255,255,.92)}",
+            ".skip:hover,.mute:hover{color:#FFF8FB;background:#E0407C;border-color:#FFD1E3}",
+            ".sakura-layer{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}",
+            ".petal{position:absolute;top:-48px;opacity:0;animation:sakuraFall var(--d,7s) linear var(--dl,0s) infinite}",
+            ".petal svg{display:block;width:var(--sz,22px);height:var(--sz,22px);filter:drop-shadow(0 0 6px rgba(255,255,255,.65));animation:sakuraSway var(--sw,3.4s) ease-in-out var(--dl,0s) infinite alternate}",
+            ".bar-sakura{position:fixed;left:calc(6vw + min(440px,60vw) + 14px);bottom:calc(10vh + 22px);z-index:7;width:28px;height:28px;opacity:0;animation:fade .6s 1.0s ease forwards,sakuraSpin 9s linear infinite;filter:drop-shadow(0 0 10px rgba(255,255,255,.9))}",
+            "@keyframes sakuraFall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}12%{opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--dx,-160px),112vh,0) rotate(var(--rot,320deg));opacity:0}}",
+            "@keyframes sakuraSway{0%{transform:translateX(-14px) rotate(-18deg) scale(.94)}100%{transform:translateX(14px) rotate(18deg) scale(1.06)}}",
+            "@keyframes sakuraSpin{to{transform:rotate(360deg)}}",
+        ].join(""),
+        extraMarkup: [
+            '<div class="sakura-layer">',
+            '<span class="petal" style="left:8%;--sz:20px;--d:6.8s;--dl:-1.2s;--dx:-120px;--rot:280deg;--sw:2.8s"><svg viewBox="0 0 32 32"><path fill="#FFFFFF" d="M16 3C11 7 8 15 12 24c2 3 4 4 4 4s2-1 4-4c4-9 1-17-4-21z"/></svg></span>',
+            '<span class="petal" style="left:19%;--sz:26px;--d:7.6s;--dl:-3.5s;--dx:-180px;--rot:360deg;--sw:3.3s"><svg viewBox="0 0 32 32"><g fill="#FFE4F0"><ellipse cx="16" cy="7" rx="4.2" ry="6.5"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(72 16 16)"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(144 16 16)"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(216 16 16)"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="#FF8EB6"/></svg></span>',
+            '<span class="petal" style="left:31%;--sz:17px;--d:5.9s;--dl:-0.4s;--dx:-95px;--rot:240deg;--sw:2.4s"><svg viewBox="0 0 32 32"><path fill="#FFD1E4" d="M16 3C11 7 8 15 12 24c2 3 4 4 4 4s2-1 4-4c4-9 1-17-4-21z"/></svg></span>',
+            '<span class="petal" style="left:44%;--sz:22px;--d:7.2s;--dl:-4.8s;--dx:-150px;--rot:310deg;--sw:3.1s"><svg viewBox="0 0 32 32"><path fill="#FFFFFF" d="M16 3C11 7 8 15 12 24c2 3 4 4 4 4s2-1 4-4c4-9 1-17-4-21z"/></svg></span>',
+            '<span class="petal" style="left:57%;--sz:28px;--d:8.2s;--dl:-2.1s;--dx:-210px;--rot:410deg;--sw:3.6s"><svg viewBox="0 0 32 32"><g fill="#FFFFFF"><ellipse cx="16" cy="7" rx="4.2" ry="6.5"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(72 16 16)"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(144 16 16)"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(216 16 16)"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="#E0407C"/></svg></span>',
+            '<span class="petal" style="left:69%;--sz:18px;--d:6.1s;--dl:-5.2s;--dx:-140px;--rot:290deg;--sw:2.5s"><svg viewBox="0 0 32 32"><path fill="#FFC2DC" d="M16 3C11 7 8 15 12 24c2 3 4 4 4 4s2-1 4-4c4-9 1-17-4-21z"/></svg></span>',
+            '<span class="petal" style="left:80%;--sz:24px;--d:7.4s;--dl:-0.8s;--dx:-170px;--rot:340deg;--sw:3.0s"><svg viewBox="0 0 32 32"><g fill="#FFEAF3"><ellipse cx="16" cy="7" rx="4.2" ry="6.5"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(72 16 16)"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(144 16 16)"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(216 16 16)"/><ellipse cx="16" cy="7" rx="4.2" ry="6.5" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="#FF6BA8"/></svg></span>',
+            '<span class="petal" style="left:92%;--sz:19px;--d:6.4s;--dl:-2.9s;--dx:-190px;--rot:300deg;--sw:2.7s"><svg viewBox="0 0 32 32"><path fill="#FFFFFF" d="M16 3C11 7 8 15 12 24c2 3 4 4 4 4s2-1 4-4c4-9 1-17-4-21z"/></svg></span>',
+            '<span class="petal" style="left:25%;--sz:15px;--d:5.6s;--dl:-3.1s;--dx:-110px;--rot:250deg;--sw:2.2s"><svg viewBox="0 0 32 32"><path fill="#FFFFFF" d="M16 3C11 7 8 15 12 24c2 3 4 4 4 4s2-1 4-4c4-9 1-17-4-21z"/></svg></span>',
+            '<span class="petal" style="left:74%;--sz:16px;--d:5.8s;--dl:-4.2s;--dx:-130px;--rot:270deg;--sw:2.3s"><svg viewBox="0 0 32 32"><path fill="#FFD6E8" d="M16 3C11 7 8 15 12 24c2 3 4 4 4 4s2-1 4-4c4-9 1-17-4-21z"/></svg></span>',
+            '</div>',
+            '<svg class="bar-sakura" viewBox="0 0 32 32"><g fill="#FFFFFF"><ellipse cx="16" cy="6.8" rx="4.2" ry="6.6"/><ellipse cx="16" cy="6.8" rx="4.2" ry="6.6" transform="rotate(72 16 16)"/><ellipse cx="16" cy="6.8" rx="4.2" ry="6.6" transform="rotate(144 16 16)"/><ellipse cx="16" cy="6.8" rx="4.2" ry="6.6" transform="rotate(216 16 16)"/><ellipse cx="16" cy="6.8" rx="4.2" ry="6.6" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="2.8" fill="#E0407C"/></svg>',
+        ].join(""),
+    },
     p3r: {
         bg: "#000836",
         fallback: "linear-gradient(170deg,#0C6CCC 0%,#0030B4 45%,#00009C 100%)",
@@ -4271,6 +4677,7 @@ const PERSONA_SPLASH_PRESETS = {
 };
 
 function detectPersonaSplashKey(themeBase) {
+    if (themeBase.includes("femc") || themeBase.includes("kotone")) return "femc";
     if (themeBase.includes("p3r")) return "p3r";
     if (themeBase.includes("p4g")) return "p4g";
     if (themeBase.includes("p5r")) return "p5r";

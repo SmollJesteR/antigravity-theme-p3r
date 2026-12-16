@@ -11,8 +11,8 @@ THEME="${1:-}"
 shift || true
 
 case "${THEME,,}" in
-  p3r|p4g|p5r|p5x) THEME_DIR="$SCRIPT_DIR/${THEME,,}-theme" ;;
-  *) echo "Usage: $0 <p3r|p4g|p5r|p5x> [--splash <file>] [--chat <file>] [--audio <file>] [--start <sec>]" >&2; exit 1 ;;
+  p3r|femc|p4g|p5r|p5x) THEME_DIR="$SCRIPT_DIR/${THEME,,}-theme" ;;
+  *) echo "Usage: $0 <p3r|femc|p4g|p5r|p5x> [--splash <file>] [--chat <file>] [--audio <file>] [--start <sec>]" >&2; exit 1 ;;
 esac
 
 SPLASH="" CHAT="" AUDIO="" START="0"
