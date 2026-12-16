@@ -71,7 +71,7 @@
     <!-- Subtitle Box -->
     <g transform="translate(62,174)">
       <polygon points="0,0 606,0 590,38 -16,38" fill="#070B1E" fill-opacity="0.92" stroke="#FFE600" stroke-width="1.6"/>
-      <text x="14" y="25" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="2.8" fill="#FFE600">WINDOWS &amp; LINUX  //  P3R • FeMC • P4G • P5R • P5X</text>
+      <text x="14" y="25" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="2.8" fill="#FFE600">WINDOWS &amp; LINUX  //  P3R • P3P • P4G • P5R • P5X</text>
     </g>
 
     <!-- Copy -->
@@ -83,7 +83,7 @@
       <text x="48" y="19" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#18FCF0">P3 RELOAD</text>
 
       <polygon points="112,0 208,0 201,30 105,30" fill="#B5125A" stroke="#FFFFFF" stroke-width="1.4"/>
-      <text x="157" y="19" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">P3R FeMC</text>
+      <text x="157" y="19" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">P3P FeMC</text>
 
       <polygon points="218,0 324,0 317,30 211,30" fill="#222014" stroke="#FFE600" stroke-width="1.4"/>
       <text x="268" y="19" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#FFE600">P4 GOLDEN</text>

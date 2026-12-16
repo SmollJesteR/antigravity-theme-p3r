@@ -3467,7 +3467,7 @@ const GLASS_QUALITY_JS = `(() => {
 // ---------------------------------------------------------------------------
 const THEME_CATALOG = [
     { id: "p3r-theme",     group: "persona", name: "Persona 3 Reload",      tag: "Dark Hour • Memento Mori",    colors: ["#000836", "#0048D9", "#18FCF0"] },
-    { id: "femc-theme",    group: "persona", name: "Persona 3 Reload FeMC", tag: "Kotone Shiomi • Way of Life", colors: ["#2D071B", "#E0407C", "#FFFFFF"] },
+    { id: "femc-theme",    group: "persona", name: "Persona 3 Portable (FeMC)", tag: "Kotone Shiomi • Way of Life", colors: ["#2D071B", "#E0407C", "#FFFFFF"] },
     { id: "p4g-theme",     group: "persona", name: "Persona 4 Golden",      tag: "Midnight Channel • Inaba",    colors: ["#16151F", "#FFE600", "#00D4FF"] },
     { id: "p5r-theme",     group: "persona", name: "Persona 5 Royal",       tag: "Punk Zine • Showtime",        colors: ["#0A0A0D", "#D90429", "#F5C400"] },
     { id: "p5x-theme",     group: "persona", name: "Persona 5: Phantom X",  tag: "Phantom OS • Velvet Subway",  colors: ["#0C0C10", "#E6001F", "#18D8F0"] },

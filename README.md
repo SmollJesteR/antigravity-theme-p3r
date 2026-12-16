@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/velvet-hero-banner.svg" alt="Antigravity Persona Suite — Windows & Linux (P3R, FeMC, P4G, P5R & P5X)" width="100%" />
+  <img src="assets/velvet-hero-banner.svg" alt="Antigravity Persona Suite — Windows & Linux (P3R, P3P, P4G, P5R & P5X)" width="100%" />
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/WINDOWS-10%20%2F%2011-0078D4?style=for-the-badge&logo=windows&logoColor=FFFFFF&labelColor=070912" alt="Windows 10/11" />
   <img src="https://img.shields.io/badge/LINUX-SUPPORTED-070912?style=for-the-badge&logo=linux&logoColor=18FCF0&labelColor=0D1224" alt="Linux" />
   <img src="https://img.shields.io/badge/P3R-DARK%20HOUR-18FCF0?style=for-the-badge&labelColor=000836" alt="Persona 3 Reload" />
-  <img src="https://img.shields.io/badge/P3R%20FeMC-WAY%20OF%20LIFE-FF6BA8?style=for-the-badge&labelColor=2D071B" alt="Persona 3 Reload FeMC" />
+  <img src="https://img.shields.io/badge/P3P%20FeMC-WAY%20OF%20LIFE-FF6BA8?style=for-the-badge&labelColor=2D071B" alt="Persona 3 Portable (FeMC)" />
   <img src="https://img.shields.io/badge/P4G-MIDNIGHT%20TV-FFE600?style=for-the-badge&labelColor=16151F" alt="Persona 4 Golden" />
   <img src="https://img.shields.io/badge/P5R-SHOWTIME-D90429?style=for-the-badge&labelColor=0A0A0D" alt="Persona 5 Royal" />
   <img src="https://img.shields.io/badge/P5X-VELVET%20SUBWAY-E6001F?style=for-the-badge&labelColor=0C0C10" alt="Persona 5: The Phantom X" />
@@ -125,14 +125,14 @@ Deep-sea ultramarine cobalt, frosted underwater glass panels, luminous caustic c
 
 ---
 
-## 02 // Persona 3 Reload FeMC (`femc`) — *Way of Life*
+## 02 // Persona 3 Portable (FeMC) (`femc`) — *Way of Life*
 
 > *"Kotone Shiomi's S.E.E.S. edition — warm velvet berry meets sakura pink & crisp white."*
 
 Crafted for **Kotone Shiomi**: comfortable dark velvet-berry frosted glass panels & sidebar paired with a luminous **Kotone Pink-to-White topbar**, plus a dedicated **WAY OF LIFE** loading screen featuring a **glowing white loading bar** and **drifting animated sakura petals**.
 
 <p align="center">
-  <img src="assets/femc-showcase.svg" alt="Persona 3 Reload FeMC — Kotone Shiomi Way of Life Showcase" width="100%" />
+  <img src="assets/femc-showcase.svg" alt="Persona 3 Portable (FeMC) — Kotone Shiomi Way of Life Showcase" width="100%" />
 </p>
 
 - **Signature Look**: Dark velvet-berry readability in chat, Kotone sakura pink (`#E0407C`) & crisp white (`#FFFFFF`) topbar, white glowing splash bar with spinning 5-petal sakura blossom.
@@ -185,7 +185,7 @@ Inspired by **Wonder's sleek Smartphone App OS** colliding with **Merope's Under
 | Key | Theme Name | Visual Style |
 | :--- | :--- | :--- |
 | **`p3r`** | **Persona 3 Reload** | Abyssal cobalt blue, `#18FCF0` cyan HUD, frosted glass |
-| **`femc`** | **Persona 3 Reload FeMC** | Kotone Shiomi velvet berry, pink-white topbar, white sakura splash |
+| **`femc`** | **Persona 3 Portable (FeMC)** | Kotone Shiomi velvet berry, pink-white topbar, white sakura splash |
 | **`p4g`** | **Persona 4 Golden / Revival** | Analog CRT scanlines, SMPTE color bars, Broadcast Yellow |
 | **`p5r`** | **Persona 5 Royal** | Punk-zine crimson slashes, halftone dots, Royal Gold |
 | **`p5x`** | **Persona 5: The Phantom X** | Monochrome Smartphone OS, giant `X`, Velvet Aqua |

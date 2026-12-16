@@ -67,7 +67,7 @@ case "${THEME_LOWER%-theme}" in
     ;;
   femc|p3rfemc|p3r-femc|kotone|p3p)
     THEME_NAME="femc-theme"
-    THEME_TITLE="PERSONA 3 RELOAD FeMC (Kotone Shiomi)"
+    THEME_TITLE="PERSONA 3 PORTABLE (FeMC) (Kotone Shiomi)"
     THEME_COLOR="${MAGENTA}"
     ;;
   p4g|persona4|golden|inaba)

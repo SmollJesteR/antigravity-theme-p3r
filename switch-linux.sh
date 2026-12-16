@@ -25,7 +25,7 @@ if [[ -z "$THEME" ]]; then
   echo -e "${WHITE}              Antigravity 2.x Theme Switcher (Linux)${NC}"
   echo -e "${CYAN}  ===================================================================${NC}"
   echo -e "   ${CYAN}[1] p3r      - Persona 3 Reload (Dark Hour Navy / Electric Cyan)${NC}"
-  echo -e "   ${MAGENTA}[2] femc     - Persona 3 Reload FeMC (Kotone Shiomi / Sakura Pink)${NC}"
+  echo -e "   ${MAGENTA}[2] femc     - Persona 3 Portable (FeMC) (Kotone Shiomi / Sakura Pink)${NC}"
   echo -e "   ${YELLOW}[3] p4g      - Persona 4 Golden (Midnight Channel / Broadcast Gold)${NC}"
   echo -e "   ${RED}[4] p5r      - Persona 5 Royal (Punk Zine Crimson / Royal Gold)${NC}"
   echo -e "   ${MAGENTA}[5] p5x      - Persona 5: The Phantom X (Scarlet / Velvet Cyan)${NC}"
@@ -57,7 +57,7 @@ THEME_KEY="${THEME_KEY%-theme}"
 
 case "$THEME_KEY" in
   p3r|persona3|reload|sees) THEME_NAME="p3r-theme"; THEME_TITLE="PERSONA 3 RELOAD (S.E.E.S. / Dark Hour)" ;;
-  femc|p3rfemc|p3r-femc|kotone|p3p) THEME_NAME="femc-theme"; THEME_TITLE="PERSONA 3 RELOAD FeMC (Kotone Shiomi)" ;;
+  femc|p3rfemc|p3r-femc|kotone|p3p) THEME_NAME="femc-theme"; THEME_TITLE="PERSONA 3 PORTABLE (FeMC) (Kotone Shiomi)" ;;
   p4g|persona4|golden|inaba) THEME_NAME="p4g-theme"; THEME_TITLE="PERSONA 4 GOLDEN (Midnight Channel / Inaba)" ;;
   p5r|persona5|royal) THEME_NAME="p5r-theme"; THEME_TITLE="PERSONA 5 ROYAL (Phantom Thieves / Royal)" ;;
   p5x|phantomx|wonder) THEME_NAME="p5x-theme"; THEME_TITLE="PERSONA 5: THE PHANTOM X (Desire / Metro)" ;;

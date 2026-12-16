@@ -28,7 +28,7 @@
   --px-cursor-alpha: 0.88;
 }
 /* ============================================================================
-   PERSONA 3 RELOAD — FeMC EDITION (Kotone Shiomi Palette)
+   PERSONA 3 PORTABLE — FeMC EDITION (Kotone Shiomi Palette)
    ----------------------------------------------------------------------------
    Palette sampled directly from kotone-shiomi-persona-3.1920x1080.mp4:
      - Deep Velvet Berry   : #1E0512 / #32081D / #620B34
@@ -41,7 +41,7 @@
    ============================================================================ */
 
 /* ============================================================
-   0. Kotone Shiomi (P3R FeMC) Extracted Palette Tokens
+   0. Kotone Shiomi (P3P FeMC) Extracted Palette Tokens
    ============================================================ */
 :root {
   /* ---- Deep Berry Plum & Rose Velvet (Dark Mode) ---- */
@@ -105,7 +105,7 @@
   --doodle-shadow-paper:  3px 3px 0 rgba(152, 21, 79, 0.18);
   --doodle-shadow-lg:     5px 5px 0 rgba(22, 2, 12, 0.74);
 
-  /* ---- P3R FeMC Diagonal Ribbons ---- */
+  /* ---- P3P FeMC Diagonal Ribbons ---- */
   --p5-dot:              rgba(255, 107, 168, 0.10);
   --p5-hazard:           repeating-linear-gradient(-55deg, #FF6BA8 0, #FF6BA8 5px, #2D071B 5px, #2D071B 12px);
   --p5-hazard-light:     repeating-linear-gradient(-55deg, #E0407C 0, #E0407C 5px, #FFF8FB 5px, #FFF8FB 12px);

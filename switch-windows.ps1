@@ -39,7 +39,7 @@ if (-not $Theme) {
     Write-Host "             Antigravity Persona Theme Switcher (Windows)" -ForegroundColor White
     Write-Host "  ===================================================================" -ForegroundColor Cyan
     Write-Host "   [1] p3r      - Persona 3 Reload (Dark Hour Navy / Electric Cyan)" -ForegroundColor Cyan
-    Write-Host "   [2] femc     - Persona 3 Reload FeMC (Kotone Shiomi / Sakura Pink)" -ForegroundColor Magenta
+    Write-Host "   [2] femc     - Persona 3 Portable (FeMC) (Kotone Shiomi / Sakura Pink)" -ForegroundColor Magenta
     Write-Host "   [3] p4g      - Persona 4 Golden / Revival (Midnight Channel)" -ForegroundColor Yellow
     Write-Host "   [4] p5r      - Persona 5 Royal (Punk Zine Crimson / Royal Gold)" -ForegroundColor Red
     Write-Host "   [5] p5x      - Persona 5: The Phantom X (Phantom OS / Aqua)" -ForegroundColor DarkRed
@@ -69,7 +69,7 @@ if (-not $Theme) {
 $key = $Theme.ToLower() -replace "-theme$", ""
 switch ($key) {
     { $_ -in "p3r","persona3","reload","sees" } { $ThemeName = "p3r-theme";     $ThemeTitle = "PERSONA 3 RELOAD" }
-    { $_ -in "femc","p3rfemc","p3r-femc","kotone","p3p" } { $ThemeName = "femc-theme"; $ThemeTitle = "PERSONA 3 RELOAD FeMC (Kotone)" }
+    { $_ -in "femc","p3rfemc","p3r-femc","kotone","p3p" } { $ThemeName = "femc-theme"; $ThemeTitle = "PERSONA 3 PORTABLE (FeMC) (Kotone)" }
     { $_ -in "p4g","persona4","golden","revival","inaba" } { $ThemeName = "p4g-theme"; $ThemeTitle = "PERSONA 4 GOLDEN / REVIVAL" }
     { $_ -in "p5r","persona5","royal" }         { $ThemeName = "p5r-theme";     $ThemeTitle = "PERSONA 5 ROYAL" }
     { $_ -in "p5x","phantomx","wonder" }        { $ThemeName = "p5x-theme";     $ThemeTitle = "PERSONA 5: THE PHANTOM X" }
