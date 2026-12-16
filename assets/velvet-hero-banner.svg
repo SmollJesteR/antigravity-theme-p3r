@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Antigravity Persona Suite Master Hero Banner">
+  <defs>
+    <linearGradient id="velvetBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04071A"/>
+      <stop offset="50%" stop-color="#09102A"/>
+      <stop offset="100%" stop-color="#070912"/>
+    </linearGradient>
+    <linearGradient id="triBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#18FCF0" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#18FCF0" stop-opacity="0.95"/>
+      <stop offset="48%" stop-color="#FFE600" stop-opacity="0.95"/>
+      <stop offset="76%" stop-color="#E6001F" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#18D8F0" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="velvetDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#FFFFFF" fill-opacity="0.10"/>
+    </pattern>
+    <clipPath id="heroClip">
+      <rect x="0" y="0" width="1200" height="400" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#heroClip)">
+    <rect width="1200" height="400" fill="url(#velvetBg)"/>
+    <rect width="1200" height="400" fill="url(#velvetDots)"/>
+
+    <!-- 4-Game Diagonal Signature Color Ribbons (Right Half) -->
+    <polygon points="720,0 845,0 645,400 520,400" fill="#0030B4" opacity="0.72"/>
+    <polygon points="845,0 858,0 658,400 645,400" fill="#18FCF0" opacity="0.95"/>
+
+    <polygon points="858,0 975,0 775,400 658,400" fill="#2A2614" opacity="0.88"/>
+    <polygon points="975,0 988,0 788,400 775,400" fill="#FFE600" opacity="0.95"/>
+
+    <polygon points="988,0 1105,0 905,400 788,400" fill="#8C031A" opacity="0.82"/>
+    <polygon points="1105,0 1117,0 917,400 905,400" fill="#F5C400" opacity="0.95"/>
+
+    <polygon points="1117,0 1200,0 1200,400 917,400" fill="#12131A" opacity="0.92"/>
+    <polygon points="1152,0 1168,0 968,400 952,400" fill="#E6001F" opacity="0.90"/>
+
+    <!-- Rotating Velvet Compass / Arcana Emblem (Right Center) -->
+    <g transform="translate(972,200)">
+      <circle r="136" fill="#050816" fill-opacity="0.72" stroke="#18FCF0" stroke-width="1.5" stroke-dasharray="10 8">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="112" fill="none" stroke="#FFE600" stroke-width="1.2" stroke-dasharray="24 12 4 12" opacity="0.8">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="28s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="86" fill="none" stroke="#E6001F" stroke-width="2" stroke-dasharray="18 10" opacity="0.9">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Arcana Diamond + Star Center -->
+      <polygon points="0,-64 56,0 0,64 -56,0" fill="#080D24" stroke="#FCFCFC" stroke-width="2"/>
+      <polygon points="0,-36 10,-10 38,-10 15,7 24,34 0,18 -24,34 -15,7 -38,-10 -10,-10" fill="#FFE600" stroke="#E6001F" stroke-width="1.5">
+        <animateTransform attributeName="transform" type="rotate" values="0;360" dur="22s" repeatCount="indefinite"/>
+      </polygon>
+      <circle r="7" fill="#18FCF0"/>
+    </g>
+
+    <!-- Left Content Block -->
+    <g transform="translate(60,54)">
+      <polygon points="0,0 388,0 374,28 -14,28" fill="#18FCF0"/>
+      <text x="14" y="19" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="900" letter-spacing="3.5" fill="#050816">◆ VELVET ROOM // MULTI-GAME SUITE</text>
+    </g>
+
+    <!-- Main Bold Slanted Display Title -->
+    <g transform="translate(58,150)">
+      <text x="5" y="5" font-family="'Arial Black', Impact, sans-serif" font-size="60" font-weight="900" font-style="italic" letter-spacing="2" fill="#E6001F" opacity="0.85">PERSONA SUITE</text>
+      <text x="0" y="0" font-family="'Arial Black', Impact, sans-serif" font-size="60" font-weight="900" font-style="italic" letter-spacing="2" fill="#FFFFFF">PERSONA SUITE</text>
+    </g>
+
+    <!-- Subtitle Box -->
+    <g transform="translate(62,174)">
+      <polygon points="0,0 594,0 578,38 -16,38" fill="#070B1E" fill-opacity="0.92" stroke="#FFE600" stroke-width="1.6"/>
+      <text x="16" y="25" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="3.5" fill="#FFE600">ANTIGRAVITY LINUX  //  P3R • P4G • P5R • P5X</text>
+    </g>
+
+    <!-- Copy -->
+    <text x="60" y="252" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="600" fill="#DCE8FF">Four handcrafted Persona universes • Synced video &amp; BGM intros • Frosted glass chat</text>
+
+    <!-- 4 Game Badges -->
+    <g transform="translate(60,282)">
+      <polygon points="0,0 112,0 104,30 -8,30" fill="#0030B4" stroke="#18FCF0" stroke-width="1.4"/>
+      <text x="52" y="19" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#18FCF0">P3 RELOAD</text>
+
+      <polygon points="124,0 242,0 234,30 116,30" fill="#222014" stroke="#FFE600" stroke-width="1.4"/>
+      <text x="179" y="19" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#FFE600">P4 GOLDEN</text>
+
+      <polygon points="254,0 364,0 356,30 246,30" fill="#A0031E" stroke="#F5C400" stroke-width="1.4"/>
+      <text x="305" y="19" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#FFFFFF">P5 ROYAL</text>
+
+      <polygon points="376,0 500,0 492,30 368,30" fill="#0C0C10" stroke="#E6001F" stroke-width="1.5"/>
+      <text x="434" y="19" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#FFD026">P5 PHANTOM X</text>
+    </g>
+
+    <!-- Multi-Color Animated Scan Beam Bottom -->
+    <rect x="0" y="394" width="1200" height="6" fill="#0B1026"/>
+    <rect x="120" y="394" width="960" height="6" fill="url(#triBeam)">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="3.4s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- 4-Corner Tactical Brackets -->
+    <path d="M 16,38 L 16,16 L 64,16" fill="none" stroke="#18FCF0" stroke-width="2.5"/>
+    <path d="M 1184,38 L 1184,16 L 1136,16" fill="none" stroke="#E6001F" stroke-width="2.5"/>
+    <path d="M 16,362 L 16,384 L 64,384" fill="none" stroke="#FFE600" stroke-width="2.5"/>
+    <path d="M 1184,362 L 1184,384 L 1136,384" fill="none" stroke="#18D8F0" stroke-width="2.5"/>
+    <text x="1126" y="378" text-anchor="end" font-family="monospace" font-size="11" font-weight="700" letter-spacing="2" fill="#DCE8FF">WELCOME TO THE VELVET ROOM</text>
+  </g>
+</svg>

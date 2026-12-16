@@ -45,7 +45,7 @@ while [[ $# -gt 0 ]]; do
       echo "Usage: sudo ./install-linux.sh [options]"
       echo ""
       echo "Options:"
-      echo "  -t, --theme <name>      Theme: p3r (default), phantom, matcha, doodle, pixel, glass"
+      echo "  -t, --theme <name>      Theme: p3r (default), p4g, p5r, p5x, phantom, matcha, doodle, pixel, glass"
       echo "  -r, --resources <path>  Path to Antigravity resources dir (default: /opt/Antigravity/resources)"
       echo "  -k, --kill              Terminate running Antigravity before patching"
       echo "  -h, --help              Show help"
@@ -65,9 +65,24 @@ case "${THEME_LOWER%-theme}" in
     THEME_TITLE="PERSONA 3 RELOAD (S.E.E.S. / Dark Hour)"
     THEME_COLOR="${CYAN}"
     ;;
+  p4g|persona4|golden|inaba)
+    THEME_NAME="p4g-theme"
+    THEME_TITLE="PERSONA 4 GOLDEN (Midnight Channel / Inaba)"
+    THEME_COLOR="${YELLOW}"
+    ;;
+  p5r|persona5|royal)
+    THEME_NAME="p5r-theme"
+    THEME_TITLE="PERSONA 5 ROYAL (Phantom Thieves / Royal)"
+    THEME_COLOR="${RED}"
+    ;;
+  p5x|phantomx|wonder)
+    THEME_NAME="p5x-theme"
+    THEME_TITLE="PERSONA 5: THE PHANTOM X (Desire / Metro)"
+    THEME_COLOR="${MAGENTA}"
+    ;;
   phantom|p5)
     THEME_NAME="phantom-theme"
-    THEME_TITLE="PHANTOM GRAVITY (Persona 5 Pop-Art)"
+    THEME_TITLE="PHANTOM GRAVITY (Persona 5 Pixel Pop-Art)"
     THEME_COLOR="${RED}"
     ;;
   matcha)
@@ -91,7 +106,7 @@ case "${THEME_LOWER%-theme}" in
     THEME_COLOR="${BLUE}"
     ;;
   *)
-    fail "Unknown theme '$THEME'. Valid: p3r, phantom, matcha, doodle, pixel, glass"
+    fail "Unknown theme '$THEME'. Valid: p3r, p4g, p5r, p5x, phantom, matcha, doodle, pixel, glass"
     ;;
 esac
 
@@ -128,7 +143,7 @@ node "$PATCHER" "$ASAR" "$NEW_ASAR" "$INJECTOR"
 chmod 644 "$NEW_ASAR"
 mv -f "$NEW_ASAR" "$ASAR"
 
-ALL_THEMES=('p3r-theme' 'phantom-theme' 'matcha-theme' 'doodle-theme' 'pixel-theme' 'glass-theme')
+ALL_THEMES=('p3r-theme' 'p4g-theme' 'p5r-theme' 'p5x-theme' 'phantom-theme' 'matcha-theme' 'doodle-theme' 'pixel-theme' 'glass-theme')
 for t in "${ALL_THEMES[@]}"; do
   src="$SCRIPT_DIR/$t"
   if [[ -d "$src" ]]; then

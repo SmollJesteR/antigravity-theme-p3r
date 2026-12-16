@@ -21,7 +21,7 @@ else
   echo "[theme] WARNING: Backup $BACKUP not found. Skipping app.asar restore."
 fi
 
-for t in p3r-theme phantom-theme matcha-theme doodle-theme pixel-theme glass-theme; do
+for t in p3r-theme p4g-theme p5r-theme p5x-theme phantom-theme matcha-theme doodle-theme pixel-theme glass-theme; do
   if [[ -d "$RESOURCES/$t" ]]; then
     echo "[theme] Removing $RESOURCES/$t..."
     rm -rf "$RESOURCES/$t"

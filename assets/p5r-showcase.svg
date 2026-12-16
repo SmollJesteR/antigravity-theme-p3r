@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="Persona 5 Royal Punk Zine Showcase">
+  <defs>
+    <linearGradient id="p5rBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19060B"/>
+      <stop offset="55%" stop-color="#0A0A0D"/>
+      <stop offset="100%" stop-color="#22050B"/>
+    </linearGradient>
+    <linearGradient id="p5rProg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D90429"/>
+      <stop offset="100%" stop-color="#F5C400"/>
+    </linearGradient>
+    <pattern id="p5rDots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.6" fill="#D90429" fill-opacity="0.28"/>
+    </pattern>
+    <clipPath id="p5rClip">
+      <rect x="24" y="20" width="1152" height="346" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="460" rx="16" fill="#07070A"/>
+
+  <g clip-path="url(#p5rClip)">
+    <rect x="24" y="20" width="1152" height="346" fill="url(#p5rBgGrad)"/>
+    <rect x="24" y="20" width="1152" height="346" fill="url(#p5rDots)"/>
+
+    <!-- Dramatic Diagonal Punk-Zine Crimson Slash -->
+    <polygon points="750,20 1176,20 1176,366 600,366" fill="#D90429" opacity="0.88"/>
+    <polygon points="732,20 752,20 602,366 582,366" fill="#FFFFFF"/>
+    <polygon points="716,20 724,20 574,366 566,366" fill="#F5C400"/>
+    <!-- Black Jagged Overlay on Far Right -->
+    <polygon points="990,20 1176,20 1176,366 860,366" fill="#0A0A0D" opacity="0.78"/>
+
+    <!-- Rotating Royal Phantom Star Emblem (Right) -->
+    <g transform="translate(965,186)">
+      <circle r="118" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="16 10" opacity="0.6">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Big Cutout Star -->
+      <g>
+        <polygon points="0,-84 22,-22 86,-22 34,16 54,78 0,40 -54,78 -34,16 -86,-22 -22,-22" fill="#0A0A0D" stroke="#FFFFFF" stroke-width="4"/>
+        <polygon points="0,-64 16,-16 66,-16 26,12 42,60 0,30 -42,60 -26,12 -66,-16 -16,-16" fill="#F5C400" stroke="#D90429" stroke-width="2.5"/>
+        <animateTransform attributeName="transform" type="rotate" values="-8;8;-8" dur="5s" repeatCount="indefinite"/>
+      </g>
+      <!-- Royal Crown Text Tag -->
+      <g transform="translate(-70,74) rotate(-6)">
+        <rect x="0" y="0" width="140" height="28" fill="#0A0A0D" stroke="#F5C400" stroke-width="2"/>
+        <text x="70" y="19" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" letter-spacing="3" fill="#F5C400">SHOWTIME</text>
+      </g>
+    </g>
+
+    <!-- Left Cutout Zine Typography HUD -->
+    <g transform="translate(76,106)">
+      <g transform="rotate(-2)">
+        <rect x="-8" y="-4" width="330" height="30" fill="#0A0A0D" stroke="#F5C400" stroke-width="2"/>
+        <text x="10" y="17" font-family="monospace" font-size="12" font-weight="900" letter-spacing="3" fill="#F5C400">★ METAVERSE // SHIBUYA ROYAL</text>
+      </g>
+
+      <!-- Stark Offset Shadow Title -->
+      <g transform="translate(0,96) rotate(-1.5)">
+        <text x="6" y="6" font-family="'Arial Black', Impact, sans-serif" font-size="60" font-weight="900" font-style="italic" letter-spacing="2" fill="#D90429">TAKE YOUR HEART</text>
+        <text x="0" y="0" font-family="'Arial Black', Impact, sans-serif" font-size="60" font-weight="900" font-style="italic" letter-spacing="2" fill="#FFFFFF">TAKE YOUR HEART</text>
+      </g>
+
+      <!-- Animated Crimson -> Royal Gold Progress Bar -->
+      <g transform="translate(4,124) skewX(-24)">
+        <rect x="0" y="0" width="450" height="7" fill="#FFFFFF" fill-opacity="0.20"/>
+        <rect x="0" y="0" width="450" height="7" fill="url(#p5rProg)">
+          <animate attributeName="width" values="25;450;450" keyTimes="0;0.82;1" dur="5.2s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+
+      <text x="2" y="158" font-family="monospace" font-size="12" font-weight="700" letter-spacing="3" fill="#FFD6DC">INFILTRATING PALACE // SHOWTIME...</text>
+    </g>
+
+    <!-- Bottom Right Controls -->
+    <g transform="translate(840,304)">
+      <g transform="skewX(-12)">
+        <rect x="0" y="0" width="166" height="34" fill="#0A0A0D" stroke="#FFFFFF" stroke-width="1.5"/>
+      </g>
+      <rect x="14" y="14" width="3" height="10" fill="#D90429">
+        <animate attributeName="height" values="4;14;6;12;4" dur="0.85s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="20;10;18;12;20" dur="0.85s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="20" y="10" width="3" height="14" fill="#F5C400">
+        <animate attributeName="height" values="14;5;15;7;14" dur="0.7s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="10;19;9;17;10" dur="0.7s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="26" y="13" width="3" height="11" fill="#FFFFFF">
+        <animate attributeName="height" values="6;13;4;14;6" dur="1.0s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="18;11;20;10;18" dur="1.0s" repeatCount="indefinite"/>
+      </rect>
+      <text x="38" y="21" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#FFFFFF">♪ BGM READY</text>
+
+      <g transform="translate(182,0)">
+        <g transform="skewX(-12)">
+          <rect x="0" y="0" width="112" height="34" fill="#D90429" stroke="#FFFFFF" stroke-width="1.5"/>
+        </g>
+        <text x="53" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="900" letter-spacing="2.5" fill="#FFFFFF">SKIP ▸</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="24" y="20" width="1152" height="346" rx="12" fill="none" stroke="#D90429" stroke-width="2"/>
+
+  <!-- Bottom Swatch Strip -->
+  <g transform="translate(24,382)">
+    <rect width="1152" height="60" rx="10" fill="#121216" stroke="#D90429" stroke-opacity="0.5"/>
+    <g transform="translate(18,12)">
+      <rect width="28" height="36" rx="4" fill="#0A0A0D" stroke="#FFFFFF"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">#0A0A0D</text><text x="38" y="30" font-family="sans-serif" font-size="10.5" fill="#C4C4CF">Zine Ink</text>
+    </g>
+    <g transform="translate(184,12)">
+      <rect width="28" height="36" rx="4" fill="#D90429"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="700" fill="#FF3855">#D90429</text><text x="38" y="30" font-family="sans-serif" font-size="10.5" fill="#C4C4CF">Phantom Red</text>
+    </g>
+    <g transform="translate(362,12)">
+      <rect width="28" height="36" rx="4" fill="#F5C400"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="700" fill="#F5C400">#F5C400</text><text x="38" y="30" font-family="sans-serif" font-size="10.5" fill="#C4C4CF">Royal Gold</text>
+    </g>
+    <g transform="translate(532,12)">
+      <rect width="28" height="36" rx="4" fill="#FFFFFF"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">#FFFFFF</text><text x="38" y="30" font-family="sans-serif" font-size="10.5" fill="#C4C4CF">Cutout White</text>
+    </g>
+    <g transform="translate(706,12)">
+      <rect width="28" height="36" rx="4" fill="#1C1C24" stroke="#F5C400"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="700" fill="#C4C4CF">#1C1C24</text><text x="38" y="30" font-family="sans-serif" font-size="10.5" fill="#C4C4CF">Velvet Slate</text>
+    </g>
+    <text x="1130" y="34" text-anchor="end" font-family="monospace" font-size="12" font-weight="800" fill="#F5C400">./switch-linux.sh p5r</text>
+  </g>
+</svg>

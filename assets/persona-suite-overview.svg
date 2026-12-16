@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="Persona Series Antigravity Theme Comparison">
+  <defs>
+    <linearGradient id="p3Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C6CCC"/><stop offset="50%" stop-color="#0030B4"/><stop offset="100%" stop-color="#000836"/>
+    </linearGradient>
+    <linearGradient id="p4Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252338"/><stop offset="55%" stop-color="#14131E"/><stop offset="100%" stop-color="#221E18"/>
+    </linearGradient>
+    <linearGradient id="p5rBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D080D"/><stop offset="58%" stop-color="#0A0A0D"/><stop offset="100%" stop-color="#29040B"/>
+    </linearGradient>
+    <linearGradient id="p5xBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13141B"/><stop offset="52%" stop-color="#090A0E"/><stop offset="100%" stop-color="#1B0A10"/>
+    </linearGradient>
+    <pattern id="p4Scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="1" x2="4" y2="1" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <pattern id="p5Dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#D90429" fill-opacity="0.22"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="760" rx="16" fill="#05070E"/>
+
+  <text x="36" y="46" font-family="'Arial Black', 'Segoe UI', sans-serif" font-size="21" font-weight="900" font-style="italic" letter-spacing="1.5" fill="#FCFCFC">PERSONA SUITE  //  4-GAME COMPARISON</text>
+  <text x="1164" y="44" text-anchor="end" font-family="monospace" font-size="12" fill="#94A3B8">4 PERSONA UNIVERSES  •  INSTANT HOT-SWITCH</text>
+  <line x1="36" y1="62" x2="1164" y2="62" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- CARD 1: PERSONA 3 RELOAD -->
+  <g transform="translate(36,82)">
+    <rect width="548" height="314" rx="12" fill="url(#p3Bg)" stroke="#18FCF0" stroke-width="1.8"/>
+    <polygon points="360,0 548,0 548,314 290,314" fill="#000836" fill-opacity="0.45"/>
+    <text x="22" y="34" font-family="monospace" font-size="11" font-weight="800" letter-spacing="2.5" fill="#18FCF0">◆ P3R // DARK HOUR 24:00</text>
+    <text x="22" y="72" font-family="'Arial Black', sans-serif" font-size="30" font-weight="900" font-style="italic" fill="#FCFCFC">PERSONA 3 RELOAD</text>
+    <text x="22" y="96" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#B5E8FF">Melancholic oceanic precision • Frosted glass • Memento Mori</text>
+    <rect x="22" y="114" width="504" height="134" rx="6" fill="#000C3E" fill-opacity="0.72" stroke="#18FCF0" stroke-opacity="0.4"/>
+    <rect x="22" y="114" width="112" height="134" rx="6" fill="#001052" fill-opacity="0.85"/>
+    <rect x="28" y="132" width="98" height="20" fill="#0048D9"/><rect x="28" y="132" width="4" height="20" fill="#18FCF0"/>
+    <text x="38" y="146" font-family="sans-serif" font-size="10" font-weight="700" fill="#FCFCFC">S.E.E.S. Chat</text>
+    <rect x="150" y="130" width="358" height="44" fill="#001875" fill-opacity="0.8" stroke="#18FCF0" stroke-width="1"/>
+    <rect x="150" y="130" width="4" height="44" fill="#18FCF0"/>
+    <text x="164" y="148" font-family="monospace" font-size="10.5" fill="#18FCF0">splash: MEMENTO MORI (Dark Hour 24:00)</text>
+    <text x="164" y="164" font-family="sans-serif" font-size="10.5" fill="#FCFCFC">Switch: ./switch-linux.sh p3r</text>
+    <rect x="150" y="196" width="358" height="36" fill="#00104A" stroke="#18FCF0" stroke-opacity="0.6"/>
+    <text x="162" y="218" font-family="sans-serif" font-size="10.5" fill="#B5E8FF">Ask anything...</text>
+    <rect x="474" y="203" width="26" height="22" fill="#0048D9"/>
+    <g transform="translate(22,264)">
+      <rect width="74" height="30" rx="4" fill="#000836" stroke="#18FCF0"/><text x="37" y="19" text-anchor="middle" font-family="monospace" font-size="10" fill="#FCFCFC">#000836</text>
+      <rect x="84" width="74" height="30" rx="4" fill="#0030B4"/><text x="121" y="19" text-anchor="middle" font-family="monospace" font-size="10" fill="#FCFCFC">#0030B4</text>
+      <rect x="168" width="74" height="30" rx="4" fill="#0C6CCC"/><text x="205" y="19" text-anchor="middle" font-family="monospace" font-size="10" fill="#FCFCFC">#0C6CCC</text>
+      <rect x="252" width="74" height="30" rx="4" fill="#18FCF0"/><text x="289" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#000836">#18FCF0</text>
+      <rect x="336" width="74" height="30" rx="4" fill="#FCFCFC"/><text x="373" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#000836">#FCFCFC</text>
+    </g>
+  </g>
+
+  <!-- CARD 2: PERSONA 4 GOLDEN -->
+  <g transform="translate(616,82)">
+    <rect width="548" height="314" rx="12" fill="url(#p4Bg)" stroke="#FFE600" stroke-width="1.8"/>
+    <rect width="548" height="314" rx="12" fill="url(#p4Scan)"/>
+    <rect x="12" y="1" width="110" height="6" fill="#FFE600"/>
+    <rect x="122" y="1" width="105" height="6" fill="#00D4FF"/>
+    <rect x="227" y="1" width="105" height="6" fill="#00E676"/>
+    <rect x="332" y="1" width="105" height="6" fill="#FF2A85"/>
+    <rect x="437" y="1" width="99" height="6" fill="#FF5A00"/>
+    <text x="22" y="34" font-family="monospace" font-size="11" font-weight="800" letter-spacing="2.5" fill="#FFE600">TV // MIDNIGHT CHANNEL 00:00</text>
+    <text x="22" y="72" font-family="'Arial Black', sans-serif" font-size="30" font-weight="900" font-style="italic" fill="#FFFDF5">PERSONA 4 GOLDEN</text>
+    <text x="22" y="96" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#FFF2A6">Analog CRT broadcast • Pop-yellow chyrons • Inaba fog mystery</text>
+    <rect x="22" y="114" width="504" height="134" rx="6" fill="#181724" fill-opacity="0.90" stroke="#FFE600" stroke-opacity="0.5"/>
+    <rect x="22" y="114" width="112" height="134" rx="6" fill="#1F1E2E"/>
+    <rect x="28" y="132" width="98" height="20" fill="#FFE600"/>
+    <text x="38" y="146" font-family="sans-serif" font-size="10" font-weight="800" fill="#111116">Inaba Case</text>
+    <rect x="150" y="130" width="358" height="44" fill="#232234" stroke="#FFE600" stroke-width="1"/>
+    <rect x="150" y="130" width="4" height="44" fill="#00D4FF"/>
+    <text x="164" y="148" font-family="monospace" font-size="10.5" fill="#FFE600">splash: REACH OUT TO THE TRUTH (SMPTE)</text>
+    <text x="164" y="164" font-family="sans-serif" font-size="10.5" fill="#FFFDF5">Switch: ./switch-linux.sh p4g</text>
+    <rect x="150" y="196" width="358" height="36" fill="#16151F" stroke="#FFE600"/>
+    <text x="162" y="218" font-family="sans-serif" font-size="10.5" fill="#CFCBD8">Ask anything...</text>
+    <rect x="474" y="203" width="26" height="22" fill="#FFE600"/>
+    <g transform="translate(22,264)">
+      <rect width="74" height="30" rx="4" fill="#16151F" stroke="#FFE600"/><text x="37" y="19" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFDF5">#16151F</text>
+      <rect x="84" width="74" height="30" rx="4" fill="#FFE600"/><text x="121" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#111116">#FFE600</text>
+      <rect x="168" width="74" height="30" rx="4" fill="#00D4FF"/><text x="205" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#111116">#00D4FF</text>
+      <rect x="252" width="74" height="30" rx="4" fill="#00E676"/><text x="289" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#111116">#00E676</text>
+      <rect x="336" width="74" height="30" rx="4" fill="#FF2A85"/><text x="373" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#FFFFFF">#FF2A85</text>
+    </g>
+  </g>
+
+  <!-- CARD 3: PERSONA 5 ROYAL -->
+  <g transform="translate(36,418)">
+    <rect width="548" height="314" rx="12" fill="url(#p5rBg)" stroke="#D90429" stroke-width="2"/>
+    <rect width="548" height="314" rx="12" fill="url(#p5Dots)"/>
+    <polygon points="390,0 412,0 322,314 300,314" fill="#D90429" opacity="0.75"/>
+    <text x="22" y="34" font-family="monospace" font-size="11" font-weight="800" letter-spacing="2.5" fill="#F5C400">★ P5R // METAVERSE ROYAL</text>
+    <text x="22" y="72" font-family="'Arial Black', sans-serif" font-size="30" font-weight="900" font-style="italic" fill="#FFFFFF">PERSONA 5 ROYAL</text>
+    <text x="22" y="96" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#F2C6CC">Anarchic punk zine • Cutout collage • Crimson + Royal Gold</text>
+    <rect x="22" y="114" width="504" height="134" fill="#0D0D11" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.5"/>
+    <rect x="22" y="114" width="112" height="134" fill="#14141A"/>
+    <rect x="28" y="132" width="98" height="20" fill="#D90429"/><rect x="28" y="132" width="4" height="20" fill="#F5C400"/>
+    <text x="38" y="146" font-family="sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">Calling Card</text>
+    <rect x="150" y="130" width="358" height="44" fill="#181820" stroke="#FFFFFF" stroke-width="1.2"/>
+    <rect x="150" y="130" width="5" height="44" fill="#D90429"/>
+    <text x="164" y="148" font-family="monospace" font-size="10.5" fill="#F5C400">splash: TAKE YOUR HEART // SHOWTIME</text>
+    <text x="164" y="164" font-family="sans-serif" font-size="10.5" fill="#FFFFFF">Switch: ./switch-linux.sh p5r</text>
+    <rect x="150" y="196" width="358" height="36" fill="#0D0D11" stroke="#FFFFFF" stroke-width="1.2"/>
+    <rect x="150" y="196" width="5" height="36" fill="#D90429"/>
+    <text x="164" y="218" font-family="sans-serif" font-size="10.5" fill="#C4C4CF">Ask anything...</text>
+    <rect x="474" y="203" width="26" height="22" fill="#D90429"/>
+    <g transform="translate(22,264)">
+      <rect width="74" height="30" rx="4" fill="#0A0A0D" stroke="#FFFFFF"/><text x="37" y="19" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFFFF">#0A0A0D</text>
+      <rect x="84" width="74" height="30" rx="4" fill="#D90429"/><text x="121" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#FFFFFF">#D90429</text>
+      <rect x="168" width="74" height="30" rx="4" fill="#F5C400"/><text x="205" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0A0A0D">#F5C400</text>
+      <rect x="252" width="74" height="30" rx="4" fill="#FFFFFF"/><text x="289" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0A0A0D">#FFFFFF</text>
+      <rect x="336" width="74" height="30" rx="4" fill="#1C1C24" stroke="#F5C400"/><text x="373" y="19" text-anchor="middle" font-family="monospace" font-size="10" fill="#F5C400">#1C1C24</text>
+    </g>
+  </g>
+
+  <!-- CARD 4: PERSONA 5: THE PHANTOM X (v2 Smartphone OS × Velvet Subway) -->
+  <g transform="translate(616,418)">
+    <rect width="548" height="314" rx="12" fill="url(#p5xBg)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.8"/>
+    <polygon points="366,0 416,0 526,314 476,314" fill="#E6001F" opacity="0.55"/>
+    <polygon points="484,0 512,0 382,314 354,314" fill="#18D8F0" opacity="0.28"/>
+    <rect x="12" y="1" width="310" height="5" fill="#E6001F"/>
+    <rect x="322" y="1" width="16" height="5" fill="#FFFFFF"/>
+    <rect x="338" y="1" width="96" height="5" fill="#FFD026"/>
+    <rect x="434" y="1" width="102" height="5" fill="#18D8F0"/>
+    <text x="22" y="34" font-family="monospace" font-size="11" font-weight="800" letter-spacing="2.5" fill="#FFD026">✕ P5X // PHANTOM OS × VELVET SUBWAY</text>
+    <text x="22" y="72" font-family="'Arial Black', sans-serif" font-size="28" font-weight="900" font-style="italic" fill="#FFFFFF">PERSONA 5: PHANTOM X</text>
+    <text x="22" y="96" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#C7CDD9">Smartphone App OS • Stark X cross-slash • Red / Gold / Aqua</text>
+    <rect x="22" y="114" width="504" height="134" fill="#0E0F14" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.4"/>
+    <rect x="22" y="114" width="112" height="134" fill="#13141A"/>
+    <rect x="28" y="132" width="98" height="20" fill="#E6001F"/><rect x="28" y="132" width="4" height="20" fill="#FFD026"/>
+    <text x="38" y="146" font-family="sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">Phantom OS</text>
+    <rect x="150" y="130" width="358" height="44" fill="#171922" stroke="#FFFFFF" stroke-opacity="0.5"/>
+    <rect x="150" y="130" width="4" height="44" fill="#18D8F0"/>
+    <text x="164" y="148" font-family="monospace" font-size="10.5" fill="#18D8F0">splash: THE PHANTOM X // VELVET SUBWAY</text>
+    <text x="164" y="164" font-family="sans-serif" font-size="10.5" fill="#FFFFFF">Switch: ./switch-linux.sh p5x</text>
+    <rect x="150" y="196" width="358" height="36" fill="#0C0C10" stroke="#FFFFFF" stroke-width="1.3"/>
+    <rect x="150" y="196" width="5" height="36" fill="#E6001F"/>
+    <rect x="150" y="230" width="358" height="2" fill="#18D8F0"/>
+    <text x="162" y="218" font-family="sans-serif" font-size="10.5" fill="#C7CDD9">Ask anything...</text>
+    <rect x="474" y="203" width="26" height="22" fill="#E6001F"/>
+    <g transform="translate(22,264)">
+      <rect width="74" height="30" rx="4" fill="#0C0C10" stroke="#FFFFFF"/><text x="37" y="19" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFFFF">#0C0C10</text>
+      <rect x="84" width="74" height="30" rx="4" fill="#E6001F"/><text x="121" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#FFFFFF">#E6001F</text>
+      <rect x="168" width="74" height="30" rx="4" fill="#FFD026"/><text x="205" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0C0C10">#FFD026</text>
+      <rect x="252" width="74" height="30" rx="4" fill="#18D8F0"/><text x="289" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0C0C10">#18D8F0</text>
+      <rect x="336" width="74" height="30" rx="4" fill="#FFFFFF"/><text x="373" y="19" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0C0C10">#FFFFFF</text>
+    </g>
+  </g>
+</svg>

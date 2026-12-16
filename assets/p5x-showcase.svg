@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="Persona 5 The Phantom X Smartphone OS and Velvet Subway Showcase">
+  <defs>
+    <linearGradient id="p5xBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111219"/>
+      <stop offset="55%" stop-color="#090A0E"/>
+      <stop offset="100%" stop-color="#140A10"/>
+    </linearGradient>
+    <linearGradient id="p5xProg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E6001F"/>
+      <stop offset="58%" stop-color="#FFD026"/>
+      <stop offset="100%" stop-color="#18D8F0"/>
+    </linearGradient>
+    <pattern id="p5xDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="#FFFFFF" fill-opacity="0.09"/>
+    </pattern>
+    <clipPath id="p5xClip">
+      <rect x="24" y="20" width="1152" height="346" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="460" rx="16" fill="#06070A"/>
+
+  <g clip-path="url(#p5xClip)">
+    <rect x="24" y="20" width="1152" height="346" fill="url(#p5xBgGrad)"/>
+    <rect x="24" y="20" width="1152" height="346" fill="url(#p5xDots)"/>
+
+    <!-- P5X 4-Segment Shibuya Transit Top Bar -->
+    <g transform="translate(24,20)">
+      <rect x="0" y="0" width="668" height="6" fill="#E6001F"/>
+      <rect x="668" y="0" width="24" height="6" fill="#FFFFFF"/>
+      <rect x="692" y="0" width="208" height="6" fill="#FFD026"/>
+      <rect x="900" y="0" width="252" height="6" fill="#18D8F0"/>
+    </g>
+
+    <!-- Giant Signature Diagonal "X" Cross-Slash Emblem (Right) -->
+    <g transform="translate(760,20)">
+      <polygon points="48,0 132,0 384,346 300,346" fill="#E6001F" opacity="0.88"/>
+      <polygon points="316,0 386,0 116,346 46,346" fill="#FFFFFF" opacity="0.22"/>
+      <polygon points="292,0 308,0 38,346 22,346" fill="#18D8F0" opacity="0.82"/>
+      <!-- Center Highlight Star -->
+      <polygon points="212,132 224,162 256,162 230,180 240,210 212,192 184,210 194,180 168,162 200,162" fill="#FFD026" stroke="#090A0E" stroke-width="2">
+        <animate attributeName="opacity" values="0.72;1;0.72" dur="2.2s" repeatCount="indefinite"/>
+      </polygon>
+    </g>
+
+    <!-- Stylized Smartphone OS App-Tile Mini Badges (Top Right) -->
+    <g transform="translate(946,52)">
+      <rect x="0" y="0" width="194" height="30" fill="#13141A" fill-opacity="0.90" stroke="#FFFFFF" stroke-width="1.5"/>
+      <rect x="0" y="0" width="5" height="30" fill="#18D8F0"/>
+      <text x="16" y="19" font-family="monospace" font-size="11" font-weight="800" letter-spacing="1.5" fill="#18D8F0">VELVET SUBWAY // ON</text>
+    </g>
+
+    <!-- Left Splash Typography HUD -->
+    <g transform="translate(76,108)">
+      <polygon points="0,0 364,0 350,26 -14,26" fill="#E6001F"/>
+      <polygon points="370,0 386,0 372,26 356,26" fill="#FFD026"/>
+      <text x="12" y="18" font-family="monospace" font-size="12" font-weight="900" letter-spacing="2.8" fill="#FFFFFF">✕ SHIBUYA METRO // PHANTOM IDOL OS</text>
+
+      <!-- Stark Red-Offset Display Title -->
+      <g transform="translate(0,96)">
+        <text x="6" y="6" font-family="'Arial Black', Impact, sans-serif" font-size="62" font-weight="900" font-style="italic" letter-spacing="2" fill="#E6001F">THE PHANTOM X</text>
+        <text x="0" y="0" font-family="'Arial Black', Impact, sans-serif" font-size="62" font-weight="900" font-style="italic" letter-spacing="2" fill="#FFFFFF">THE PHANTOM X</text>
+      </g>
+
+      <!-- Animated Highlight Gauge Progress Bar (Red -> Gold -> Aqua) -->
+      <g transform="translate(4,122) skewX(-24)">
+        <rect x="0" y="0" width="460" height="7" fill="#FFFFFF" fill-opacity="0.18"/>
+        <rect x="0" y="0" width="460" height="7" fill="url(#p5xProg)">
+          <animate attributeName="width" values="25;460;460" keyTimes="0;0.82;1" dur="5.2s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+
+      <text x="2" y="156" font-family="monospace" font-size="12" font-weight="700" letter-spacing="3" fill="#18D8F0">AWAKENING DESIRE // BOARDING VELVET SUBWAY...</text>
+    </g>
+
+    <!-- Bottom Right Controls -->
+    <g transform="translate(840,304)">
+      <g transform="skewX(-12)">
+        <rect x="0" y="0" width="166" height="34" fill="#0C0C10" stroke="#FFD026" stroke-width="1.4"/>
+      </g>
+      <rect x="14" y="14" width="3" height="10" fill="#E6001F">
+        <animate attributeName="height" values="4;14;6;12;4" dur="0.85s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="20;10;18;12;20" dur="0.85s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="20" y="10" width="3" height="14" fill="#FFD026">
+        <animate attributeName="height" values="14;5;15;7;14" dur="0.7s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="10;19;9;17;10" dur="0.7s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="26" y="13" width="3" height="11" fill="#18D8F0">
+        <animate attributeName="height" values="6;13;4;14;6" dur="1.0s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="18;11;20;10;18" dur="1.0s" repeatCount="indefinite"/>
+      </rect>
+      <text x="38" y="21" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#FFFFFF">♪ BGM READY</text>
+
+      <g transform="translate(182,0)">
+        <g transform="skewX(-12)">
+          <rect x="0" y="0" width="112" height="34" fill="#E6001F" stroke="#FFFFFF" stroke-width="1.4"/>
+        </g>
+        <text x="53" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="900" letter-spacing="2.5" fill="#FFFFFF">SKIP ▸</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="24" y="20" width="1152" height="346" rx="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Bottom Swatch Strip -->
+  <g transform="translate(24,382)">
+    <rect width="1152" height="60" rx="10" fill="#111219" stroke="#E6001F" stroke-opacity="0.45"/>
+    <g transform="translate(18,12)">
+      <rect width="28" height="36" rx="4" fill="#0C0C10" stroke="#FFFFFF"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">#0C0C10</text><text x="38" y="30" font-family="sans-serif" font-size="10.5" fill="#C7CDD9">Metro Black</text>
+    </g>
+    <g transform="translate(188,12)">
+      <rect width="28" height="36" rx="4" fill="#E6001F"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="700" fill="#FF2B46">#E6001F</text><text x="38" y="30" font-family="sans-serif" font-size="10.5" fill="#C7CDD9">P5X Crimson</text>
+    </g>
+    <g transform="translate(364,12)">
+      <rect width="28" height="36" rx="4" fill="#FFD026"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="700" fill="#FFD026">#FFD026</text><text x="38" y="30" font-family="sans-serif" font-size="10.5" fill="#C7CDD9">Highlight Gold</text>
+    </g>
+    <g transform="translate(546,12)">
+      <rect width="28" height="36" rx="4" fill="#18D8F0"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="700" fill="#18D8F0">#18D8F0</text><text x="38" y="30" font-family="sans-serif" font-size="10.5" fill="#C7CDD9">Velvet Aqua</text>
+    </g>
+    <g transform="translate(718,12)">
+      <rect width="28" height="36" rx="4" fill="#FFFFFF"/><text x="38" y="15" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">#FFFFFF</text><text x="38" y="30" font-family="sans-serif" font-size="10.5" fill="#C7CDD9">App Bezel</text>
+    </g>
+    <text x="1130" y="34" text-anchor="end" font-family="monospace" font-size="12" font-weight="800" fill="#18D8F0">./switch-linux.sh p5x</text>
+  </g>
+</svg>

@@ -21,18 +21,26 @@ ORIGINAL_REQUEST.md
 
 # Copyrighted / Personal User Media (BYO - Bring Your Own Assets)
 # Do NOT commit copyrighted video, image, or audio assets.
-p3r-theme/*.mp3
-p3r-theme/*.ogg
-p3r-theme/*.wav
-p3r-theme/*.m4a
-p3r-theme/*.flac
-p3r-theme/*.webm
-p3r-theme/*.mp4
-p3r-theme/*.mkv
-p3r-theme/*.jpg
-p3r-theme/*.jpeg
-p3r-theme/*.png
-p3r-theme/*.webp
+*-theme/*.mp3
+*-theme/*.ogg
+*-theme/*.wav
+*-theme/*.m4a
+*-theme/*.flac
+*-theme/*.webm
+*-theme/*.mp4
+*-theme/*.mkv
+*-theme/*.jpg
+*-theme/*.jpeg
+*-theme/*.png
+*-theme/*.webp
+*.mp3
+*.ogg
+*.wav
+*.m4a
+*.flac
+*.webm
+*.mp4
+*.mkv
 *.png
 *.jpg
 *.jpeg

@@ -116,6 +116,12 @@ function readThemeCss() {
         // 1. 精准按主题目录前缀匹配对应的 CSS 文件
         if (themeBase.includes("p3r")) {
             target = path.join(themeDir, "p3r.css");
+        } else if (themeBase.includes("p4g")) {
+            target = path.join(themeDir, "p4g.css");
+        } else if (themeBase.includes("p5r")) {
+            target = path.join(themeDir, "p5r.css");
+        } else if (themeBase.includes("p5x")) {
+            target = path.join(themeDir, "p5x.css");
         } else if (themeBase.includes("phantom")) {
             target = path.join(themeDir, "phantom.css");
         } else if (themeBase.includes("matcha")) {
@@ -264,6 +270,28 @@ function findSplashAudioFile() {
     return null;
 }
 
+function findSplashVisualFile() {
+    try {
+        const themeDir = getThemeDir();
+        const vidMimes = { ".webm": "video/webm", ".mp4": "video/mp4" };
+        for (const name of ["bg.webm", "bg.mp4", "splash.webm", "splash.mp4"]) {
+            const p = path.join(themeDir, name);
+            if (fs.existsSync(p)) {
+                return { path: p, mime: vidMimes[path.extname(name)], mtime: fs.statSync(p).mtimeMs, kind: "video" };
+            }
+        }
+        const imgMimes = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
+        for (const name of ["splash.jpg", "splash.jpeg", "splash.png", "splash.webp"]) {
+            const p = path.join(themeDir, name);
+            if (fs.existsSync(p)) {
+                return { path: p, mime: imgMimes[path.extname(name)], mtime: fs.statSync(p).mtimeMs, kind: "image" };
+            }
+        }
+    }
+    catch (e) {}
+    return null;
+}
+
 function ensureWallpaperServer() {
     if (wallpaperServer && wallpaperPort > 0) {
         return Promise.resolve(wallpaperPort);
@@ -275,6 +303,8 @@ function ensureWallpaperServer() {
                 let file = null;
                 if (/^\/splash-audio\b/.test(reqUrl)) {
                     file = findSplashAudioFile();
+                } else if (/^\/splash-visual\b/.test(reqUrl)) {
+                    file = findSplashVisualFile();
                 } else if (/^\/chat\b/.test(reqUrl)) {
                     file = findChatWallpaperFile();
                 } else {
@@ -520,6 +550,7 @@ function syncLiveWallpaper(wc) {
         console.error("[pixel-theme] syncLiveWallpaper failed:", e);
     }
 }
+
 
 /**
  * pixel.css with /* ... *​/ comments removed.
@@ -4188,9 +4219,74 @@ function splashMinMs() {
     return 7000;
 }
 
-function getP3rVideoSplashHtml(videoUrl, audioUrl, minMs) {
-    const src = String(videoUrl || "").replace(/"/g, "&quot;");
+const PERSONA_SPLASH_PRESETS = {
+    p3r: {
+        bg: "#000836",
+        fallback: "linear-gradient(170deg,#0C6CCC 0%,#0030B4 45%,#00009C 100%)",
+        accent: "#18FCF0",
+        barGrad: "linear-gradient(90deg,#0048D9,#18FCF0)",
+        subColor: "#A6E9FF",
+        kicker: "&#9670; S.E.E.S. // DARK HOUR 24:00",
+        title: "MEMENTO MORI",
+        sub: "INITIALIZING ANTIGRAVITY TERMINAL&hellip;",
+        extraStyle: "",
+        extraMarkup: "",
+    },
+    p4g: {
+        bg: "#12111A",
+        fallback: "radial-gradient(ellipse at 75% 25%,rgba(255,230,0,.22),transparent 58%),linear-gradient(155deg,#1C1B29 0%,#12111A 58%,#191724 100%)",
+        accent: "#FFE600",
+        barGrad: "linear-gradient(90deg,#FFE600 0% 35%,#00D4FF 35% 55%,#00E676 55% 75%,#FF2A85 75% 100%)",
+        subColor: "#FFF5B8",
+        kicker: "TV // MIDNIGHT CHANNEL 00:00",
+        title: "REACH OUT TO THE TRUTH",
+        sub: "TUNING INABA BROADCAST SIGNAL&hellip;",
+        extraStyle: ".smpte-top,.smpte-bot{position:fixed;left:0;right:0;height:6px;z-index:8;background:linear-gradient(90deg,#FFE600 0% 25%,#00D4FF 25% 45%,#00E676 45% 65%,#FF2A85 65% 85%,#FF5A00 85% 100%)}.smpte-top{top:0}.smpte-bot{bottom:0}.scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}",
+        extraMarkup: '<div class="smpte-top"></div><div class="smpte-bot"></div><div class="scan"></div>',
+    },
+    p5r: {
+        bg: "#0A0A0D",
+        fallback: "radial-gradient(circle,rgba(217,4,41,.22) 1.5px,transparent 1.5px) 0 0/16px 16px,linear-gradient(132deg,#0A0A0D 0% 58%,#D90429 58% 60%,#19070B 60% 100%)",
+        accent: "#F5C400",
+        barGrad: "linear-gradient(90deg,#D90429,#F5C400)",
+        subColor: "#FFD7D7",
+        kicker: "&#9733; METAVERSE // SHIBUYA ROYAL",
+        title: "TAKE YOUR HEART",
+        sub: "INFILTRATING PALACE // SHOWTIME&hellip;",
+        extraStyle: ".t{text-shadow:5px 5px 0 #D90429,-2px -2px 0 #000}.skip:hover,.mute:hover{color:#FFFFFF;background:#D90429}",
+        extraMarkup: "",
+    },
+    p5x: {
+        bg: "#090A0E",
+        fallback: "radial-gradient(circle,rgba(255,255,255,.06) 1.4px,transparent 1.4px) 0 0/16px 16px,linear-gradient(130deg,transparent 0% 44%,#E6001F 44% 52%,transparent 52% 100%),linear-gradient(50deg,transparent 0% 45%,rgba(255,255,255,.16) 45% 51%,transparent 51% 100%),linear-gradient(50deg,transparent 0% 51.5%,rgba(24,216,240,.55) 51.5% 52.3%,transparent 52.3% 100%),#090A0E",
+        accent: "#FFD026",
+        barGrad: "linear-gradient(90deg,#E6001F 0% 56%,#FFD026 56% 78%,#18D8F0 78% 100%)",
+        subColor: "#18D8F0",
+        kicker: "&#10005; SHIBUYA METRO // PHANTOM IDOL OS",
+        title: "THE PHANTOM X",
+        sub: "AWAKENING DESIRE // BOARDING VELVET SUBWAY&hellip;",
+        extraStyle: ".t{text-shadow:5px 5px 0 #E6001F,-2px -2px 0 #000}.transit{position:fixed;left:0;right:0;top:0;height:5px;z-index:8;background:linear-gradient(90deg,#E6001F 0% 58%,#FFFFFF 58% 60%,#FFD026 60% 78%,#18D8F0 78% 100%)}.skip:hover,.mute:hover{color:#FFFFFF;background:#E6001F;border-color:#FFFFFF}",
+        extraMarkup: '<div class="transit"></div>',
+    },
+};
+
+function detectPersonaSplashKey(themeBase) {
+    if (themeBase.includes("p3r")) return "p3r";
+    if (themeBase.includes("p4g")) return "p4g";
+    if (themeBase.includes("p5r")) return "p5r";
+    if (themeBase.includes("p5x")) return "p5x";
+    return null;
+}
+
+function getP3rVideoSplashHtml(visualUrl, visualKind, audioUrl, minMs, personaKey) {
+    const p = PERSONA_SPLASH_PRESETS[personaKey] || PERSONA_SPLASH_PRESETS.p3r;
+    const src = String(visualUrl || "").replace(/"/g, "&quot;");
     const aSrc = String(audioUrl || "").replace(/"/g, "&quot;");
+    const mediaTag = src
+        ? (visualKind === "image"
+            ? `<img id="v" class="bg-media on" alt="" src="${src}" />`
+            : `<video id="v" class="bg-media" muted autoplay loop playsinline preload="auto" src="${src}"></video>`)
+        : "";
     const audioTag = aSrc
         ? `<audio id="bgm" autoplay loop preload="auto" src="${aSrc}"></audio>`
         : "";
@@ -4199,37 +4295,40 @@ function getP3rVideoSplashHtml(videoUrl, audioUrl, minMs) {
         : "";
     return `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>
-html,body{margin:0;height:100%;overflow:hidden;background:#000836;font-family:'Inter','Segoe UI','Noto Sans',system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:${p.bg};font-family:'Inter','Segoe UI','Noto Sans',system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 .drag{position:fixed;left:0;right:0;top:0;height:40px;-webkit-app-region:drag;z-index:9}
-.fallback{position:fixed;inset:0;background:linear-gradient(170deg,#0C6CCC 0%,#0030B4 45%,#00009C 100%)}
-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s ease;animation:zoom ${minMs}ms cubic-bezier(.2,.6,.2,1) forwards}
-video.on{opacity:1}
+.fallback{position:fixed;inset:0;background:${p.fallback}}
+.bg-media{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s ease;animation:zoom ${minMs}ms cubic-bezier(.2,.6,.2,1) forwards}
+.bg-media.on{opacity:1}
 @keyframes zoom{to{transform:scale(1)}}
-.vig{position:fixed;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,6,40,.85) 0%,rgba(0,6,40,.25) 36%,transparent 60%),radial-gradient(ellipse at 70% 40%,transparent 45%,rgba(0,6,40,.5) 100%)}
-.hud{position:fixed;left:6vw;bottom:10vh;color:#FCFCFC}
-.k{font-size:12px;letter-spacing:6px;color:#18FCF0;font-weight:800;opacity:0;animation:slide .8s .5s ease forwards}
-.t{font-size:clamp(36px,5.6vw,84px);font-weight:900;font-style:italic;letter-spacing:3px;line-height:1;margin:12px 0 20px;text-shadow:0 4px 28px rgba(0,30,160,.65);opacity:0;animation:slide 1s .9s ease forwards}
-.bar{width:min(440px,60vw);height:4px;background:rgba(252,252,252,.18);transform:skewX(-24deg);overflow:hidden;opacity:0;animation:fade .6s 1.2s ease forwards}
-.fill{height:100%;width:100%;background:linear-gradient(90deg,#0048D9,#18FCF0);transform-origin:left;transform:scaleX(0);animation:fill ${minMs}ms linear forwards}
-.s{margin-top:14px;font-size:11px;letter-spacing:3px;color:#A6E9FF;opacity:0;animation:slide .8s 1.4s ease forwards}
-.actions{position:fixed;right:30px;bottom:28px;z-index:10;display:flex;gap:10px;opacity:0;animation:fade .6s 1.4s ease forwards}
-.skip,.mute{color:rgba(252,252,252,.82);font-size:11px;letter-spacing:3px;border:1px solid rgba(24,252,240,.5);padding:8px 16px;cursor:pointer;background:rgba(0,10,52,.42);transform:skewX(-12deg)}
-.skip:hover,.mute:hover{color:#000836;background:#18FCF0}
+.vig{position:fixed;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(4,6,18,.86) 0%,rgba(4,6,18,.25) 38%,transparent 65%),radial-gradient(ellipse at 70% 40%,transparent 45%,rgba(4,6,18,.5) 100%)}
+.hud{position:fixed;left:6vw;bottom:10vh;color:#FCFCFC;z-index:5}
+.k{font-size:12px;letter-spacing:6px;color:${p.accent};font-weight:800;opacity:0;animation:slide .8s .35s ease forwards}
+.t{font-size:clamp(34px,5.2vw,78px);font-weight:900;font-style:italic;letter-spacing:3px;line-height:1.02;margin:12px 0 20px;text-shadow:0 4px 28px rgba(0,0,0,.65);opacity:0;animation:slide 1s .7s ease forwards}
+.bar{width:min(440px,60vw);height:5px;background:rgba(252,252,252,.18);transform:skewX(-24deg);overflow:hidden;opacity:0;animation:fade .6s 1.0s ease forwards}
+.fill{height:100%;width:100%;background:${p.barGrad};transform-origin:left;transform:scaleX(0);animation:fill ${minMs}ms linear forwards}
+.s{margin-top:14px;font-size:11px;letter-spacing:3px;color:${p.subColor};opacity:0;animation:slide .8s 1.2s ease forwards}
+.actions{position:fixed;right:30px;bottom:28px;z-index:10;display:flex;gap:10px;opacity:0;animation:fade .6s 1.2s ease forwards}
+.skip,.mute{color:rgba(252,252,252,.85);font-size:11px;letter-spacing:3px;border:1px solid ${p.accent};padding:8px 16px;cursor:pointer;background:rgba(8,10,24,.52);transform:skewX(-12deg)}
+.skip:hover,.mute:hover{color:#090B12;background:${p.accent}}
 .mute.off{opacity:.5;border-color:rgba(252,252,252,.35)}
+${p.extraStyle}
 @keyframes slide{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 @keyframes fade{to{opacity:1}}
 @keyframes fill{to{transform:scaleX(1)}}
 html.out body{opacity:0;transform:scale(1.03);transition:opacity .7s ease,transform .7s ease}
 </style></head><body>
 <div class="drag"></div><div class="fallback"></div>
-<video id="v" muted autoplay loop playsinline preload="auto" src="${src}"></video>${audioTag}
+${mediaTag}${audioTag}${p.extraMarkup}
 <div class="vig"></div>
-<div class="hud"><div class="k">&#9670; S.E.E.S. // DARK HOUR 24:00</div><div class="t">MEMENTO MORI</div><div class="bar"><div class="fill"></div></div><div class="s">INITIALIZING ANTIGRAVITY TERMINAL&hellip;</div></div>
+<div class="hud"><div class="k">${p.kicker}</div><div class="t">${p.title}</div><div class="bar"><div class="fill"></div></div><div class="s">${p.sub}</div></div>
 <div class="actions">${muteBtn}<div class="skip" id="sk">SKIP &#9656;</div></div>
 <script>
 const v=document.getElementById('v');
-v.addEventListener('playing',()=>v.classList.add('on'));
-try{v.play().catch(()=>{});}catch(e){}
+if(v && v.tagName==='VIDEO'){
+  v.addEventListener('playing',()=>v.classList.add('on'));
+  try{v.play().catch(()=>{});}catch(e){}
+}
 const a=document.getElementById('bgm');
 const TARGET_VOL=0.55;
 if(a){
@@ -4274,19 +4373,21 @@ document.getElementById('sk').addEventListener('click',()=>{document.title='px-s
 
 function attachP3rVideoSplash(win) {
     const themeBase = path.basename(getThemeDir()).toLowerCase();
-    if (!themeBase.includes("p3r")) {
+    const personaKey = detectPersonaSplashKey(themeBase);
+    if (!personaKey) {
         return false;
     }
-    const file = findWallpaperFile();
+    const file = findSplashVisualFile();
     const hubWc = resolveWebContents(win);
-    if (!file || !hubWc) {
+    if (!hubWc) {
         return false;
     }
+    const preset = PERSONA_SPLASH_PRESETS[personaKey] || PERSONA_SPLASH_PRESETS.p3r;
     const minMs = splashMinMs();
     const view = new electron_1.WebContentsView({
         webPreferences: { nodeIntegration: false, contextIsolation: true },
     });
-    try { view.setBackgroundColor("#000836"); } catch (e) {}
+    try { view.setBackgroundColor(preset.bg); } catch (e) {}
     win.contentView.addChildView(view);
     const updateBounds = () => {
         if (win.isDestroyed()) {
@@ -4343,16 +4444,21 @@ function attachP3rVideoSplash(win) {
     win.on("closed", () => { gone = true; clearTimeout(failsafe); });
 
     const audioFile = findSplashAudioFile();
-    ensureWallpaperServer().then((port) => {
+    const loadSplash = (port) => {
         if (gone || view.webContents.isDestroyed()) {
             return;
         }
-        const url = port ? "http://127.0.0.1:" + port + "/bg?v=" + Math.floor(file.mtime) : "";
+        const url = (port && file) ? "http://127.0.0.1:" + port + "/splash-visual?v=" + Math.floor(file.mtime) : "";
         const audioUrl = (port && audioFile) ? "http://127.0.0.1:" + port + "/splash-audio?v=" + Math.floor(audioFile.mtime) : "";
         view.webContents
-            .loadURL("data:text/html;charset=utf-8," + encodeURIComponent(getP3rVideoSplashHtml(url, audioUrl, minMs)))
+            .loadURL("data:text/html;charset=utf-8," + encodeURIComponent(getP3rVideoSplashHtml(url, file ? file.kind : "", audioUrl, minMs, personaKey)))
             .catch(() => {});
-    });
+    };
+    if (file || audioFile) {
+        ensureWallpaperServer().then(loadSplash);
+    } else {
+        loadSplash(0);
+    }
     return true;
 }
 
